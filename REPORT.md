@@ -1,6 +1,4 @@
-# Báo cáo tái lập: dự báo PM2.5 theo giờ ở TP.HCM
-
-**Bài được tái lập:** Nguyen, T. N. T., Trinh, T. D., Vu, P. C. L. T., & Bao, P. T. (2024). *Statistical and machine learning approaches for estimating pollution of fine particulate matter (PM2.5) in Vietnam.* Journal of Environmental Engineering and Landscape Management, 32(4), 292–304. https://doi.org/10.3846/jeelm.2024.22361
+# Báo cáo: dự báo PM2.5 theo giờ ở TP.HCM
 
 **Bài toán:** dự báo nồng độ PM2.5 của giờ kế tiếp từ 24 giờ trước đó (chuỗi đơn biến), so sánh 6 mô hình (ARIMA, LR, RF, LSTM, Bi-LSTM, CNN+Bi-LSTM) trong 2 thí nghiệm, rồi dùng nồng độ dự báo để tính VN_AQI.
 
