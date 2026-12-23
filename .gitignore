@@ -1,0 +1,25 @@
+# Môi trường ảo (khoảng 2,2 GB, tạo lại bằng requirements.txt)
+.venv/
+venv/
+env/
+
+# File tạm của Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Cài đặt riêng của IDE và Claude Code
+.vscode/
+.idea/
+.claude/
+
+# File khóa tạm của Word/Office khi đang mở tài liệu
+~$*
+
+# Hệ điều hành
+Thumbs.db
+desktop.ini
+.DS_Store

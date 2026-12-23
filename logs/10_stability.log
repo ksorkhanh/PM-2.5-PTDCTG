@@ -1,0 +1,19 @@
+CNN+Bi-LSTM, TN1, 3 seed:
+ seed  epochs_run  best_epoch     R2    MAE     MSE   RMSE    MAPE
+   42          20          15 0.7087 5.4923 63.3424 7.9588 35.7768
+    7          15          10 0.7015 5.5359 64.9078 8.0565 35.7254
+  123          13           8 0.6830 5.6518 68.9349 8.3027 36.1955
+R2: TB 0.6977, độ lệch chuẩn 0.0133, khoảng (max − min) 0.0257
+RMSE: TB 8.1060, độ lệch chuẩn 0.1772, khoảng (max − min) 0.3439
+MAE: TB 5.5600, độ lệch chuẩn 0.0824, khoảng (max − min) 0.1595
+
+TN1 – chênh lệch giữa các mô hình (seed 42):
+  RMSE: tốt nhất CNN+Bi-LSTM 7.959, kém nhất RF 8.073 → khoảng 0.114; bỏ ARIMA: 0.114
+  R²  : khoảng 0.0084; bỏ ARIMA: 0.0084
+
+TN2 – chênh lệch giữa các mô hình (seed 42):
+  RMSE: tốt nhất LR 8.857, kém nhất ARIMA 8.943 → khoảng 0.086; bỏ ARIMA: 0.066
+  R²  : khoảng 0.0074; bỏ ARIMA: 0.0057
+
+TN1: khoảng RMSE theo seed của CNN+Bi-LSTM = 0.344; khoảng RMSE giữa LR, RF, LSTM, Bi-LSTM, CNN+Bi-LSTM = 0.114
+Số seed (trong 3) mà CNN+Bi-LSTM có RMSE thấp hơn LR (8.013): 1

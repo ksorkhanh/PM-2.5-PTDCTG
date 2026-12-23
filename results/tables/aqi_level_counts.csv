@@ -1,0 +1,13 @@
+exp,muc,so_gio_thuc_do,so_gio_du_bao,khop_%,du_bao_thap_hon_%,du_bao_cao_hon_%,ghi_chu
+tn1,Tốt,5847,5997,95.8,0.0,4.2,
+tn1,Trung bình,2106,2066,80.3,18.8,0.9,
+tn1,Kém,302,213,57.6,42.4,0.0,
+tn1,Xấu,42,21,50.0,50.0,0.0,< 50 giờ: tỷ lệ khớp không ổn định
+tn1,Rất xấu,0,0,,,,không có giờ nào
+tn1,Nguy hại,0,0,,,,không có giờ nào
+tn2,Tốt,4826,5079,94.8,0.0,5.2,
+tn2,Trung bình,1951,1751,71.7,25.7,2.6,
+tn2,Kém,277,239,61.7,37.2,1.1,
+tn2,Xấu,30,15,40.0,60.0,0.0,< 50 giờ: tỷ lệ khớp không ổn định
+tn2,Rất xấu,0,0,,,,không có giờ nào
+tn2,Nguy hại,0,0,,,,không có giờ nào

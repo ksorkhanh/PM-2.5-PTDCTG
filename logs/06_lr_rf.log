@@ -1,0 +1,24 @@
+
+=== TN1: huấn luyện (25560, 24), kiểm tra (8328, 24) ===
+LR: thời gian huấn luyện 0.0 s
+  Số hệ số LR: 24 (cần 24); intercept 0.0079; 3 hệ số lớn nhất (lag t−k): {'t-1': 0.657, 't-2': 0.13, 't-11': 0.044}
+  Tính được: R² 0.705 | MAE 5.56 | MSE 64.2 | RMSE 8.01 | MAPE 35.8%
+  Bài báo  : R² 0.70  | MAE 5.65 | MSE 66.4 | RMSE 8.15 | MAPE 40%
+RF: thời gian huấn luyện 0.9 s
+  Tính được: R² 0.700 | MAE 5.56 | MSE 65.2 | RMSE 8.07 | MAPE 36.2%
+  Bài báo  : R² 0.69  | MAE 5.64 | MSE 66.7 | RMSE 8.17 | MAPE 40%
+
+=== TN2: huấn luyện (33888, 24), kiểm tra (7128, 24) ===
+LR: thời gian huấn luyện 0.0 s
+  Số hệ số LR: 24 (cần 24); intercept 0.0073; 3 hệ số lớn nhất (lag t−k): {'t-1': 0.653, 't-2': 0.127, 't-24': 0.037}
+  Tính được: R² 0.618 | MAE 6.03 | MSE 78.4 | RMSE 8.86 | MAPE 34.6%
+  Bài báo  : R² 0.61  | MAE 5.47 | MSE 68.8 | RMSE 8.29 | MAPE 30%
+RF: thời gian huấn luyện 1.1 s
+  Tính được: R² 0.615 | MAE 5.99 | MSE 79.0 | RMSE 8.89 | MAPE 34.5%
+  Bài báo  : R² 0.62  | MAE 5.44 | MSE 67.2 | RMSE 8.20 | MAPE 30%
+
+model exp  time_fit_s  n_train  n_eval     R2    MAE     MSE   RMSE    MAPE
+   LR tn1        0.01    25560    8328 0.7048 5.5585 64.2022 8.0126 35.8349
+   RF tn1        0.88    25560    8328 0.7003 5.5586 65.1726 8.0730 36.2297
+   LR tn2        0.01    33888    7128 0.6178 6.0335 78.4400 8.8566 34.6218
+   RF tn2        1.09    33888    7128 0.6152 5.9946 78.9800 8.8871 34.5340

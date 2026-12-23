@@ -1,0 +1,2 @@
+model,exp,seed,epochs_run,best_epoch,best_val_loss,time_train_min,n_eval,R2,MAE,MSE,RMSE,MAPE
+CNN+Bi-LSTM,tn1,123,13,8,0.03043,1.5,8328,0.683,5.6518,68.9349,8.3027,36.1955

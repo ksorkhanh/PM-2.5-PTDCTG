@@ -1,0 +1,17 @@
+TensorFlow 2.22.1, Keras 3.16.0
+Số luồng TF: intra=0 inter=0 (0 = tự động); CPU: 20
+Epoch 1/2
+360/360 - 2s - 7ms/step - loss: 0.0382 - val_loss: 0.0331
+Epoch 2/2
+360/360 - 1s - 4ms/step - loss: 0.0319 - val_loss: 0.0306
+LSTM TN1: 2 epoch, thời gian từng epoch (s): [2.4, 1.5], tổng 4.0 s; val_loss cuối 0.0306
+360/360 - 10s - 28ms/step - loss: 0.0348 - val_loss: 0.0316
+Bi-LSTM TN1: 1 epoch, thời gian từng epoch (s): [10.2], tổng 10.3 s; val_loss cuối 0.0316
+360/360 - 7s - 20ms/step - loss: 0.0431 - val_loss: 0.0395
+CNN+Bi-LSTM TN1: 1 epoch, thời gian từng epoch (s): [7.3], tổng 7.4 s; val_loss cuối 0.0395
+
+Tỷ lệ số mẫu huấn luyện TN2/TN1: 1.326
+Ước lượng LSTM: 1.5 s/epoch (TN1) × 30 epoch × (TN1 + TN2) ≈ 1.7 phút
+Ước lượng Bi-LSTM: 10.2 s/epoch (TN1) × 30 epoch × (TN1 + TN2) ≈ 11.8 phút
+Ước lượng CNN+Bi-LSTM: 7.3 s/epoch (TN1) × 30 epoch × (TN1 + TN2) ≈ 8.5 phút
+TỔNG ƯỚC LƯỢNG (tối đa, chưa tính early stopping): 22.1 phút

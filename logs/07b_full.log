@@ -1,0 +1,197 @@
+TensorFlow 2.22.1, Keras 3.16.0
+
+=== LSTM TN1 (seed 42) ===
+Epoch 1/30
+360/360 - 2s - 7ms/step - loss: 0.0382 - val_loss: 0.0331
+Epoch 2/30
+360/360 - 1s - 4ms/step - loss: 0.0319 - val_loss: 0.0306
+Epoch 3/30
+360/360 - 1s - 4ms/step - loss: 0.0307 - val_loss: 0.0302
+Epoch 4/30
+360/360 - 1s - 4ms/step - loss: 0.0306 - val_loss: 0.0301
+Epoch 5/30
+360/360 - 1s - 4ms/step - loss: 0.0302 - val_loss: 0.0297
+Epoch 6/30
+360/360 - 1s - 4ms/step - loss: 0.0302 - val_loss: 0.0297
+Epoch 7/30
+360/360 - 1s - 4ms/step - loss: 0.0303 - val_loss: 0.0296
+Epoch 8/30
+360/360 - 1s - 4ms/step - loss: 0.0301 - val_loss: 0.0297
+Epoch 9/30
+360/360 - 1s - 4ms/step - loss: 0.0301 - val_loss: 0.0297
+Epoch 10/30
+360/360 - 1s - 4ms/step - loss: 0.0301 - val_loss: 0.0298
+Epoch 11/30
+360/360 - 1s - 4ms/step - loss: 0.0301 - val_loss: 0.0297
+Epoch 12/30
+360/360 - 1s - 4ms/step - loss: 0.0300 - val_loss: 0.0296
+Epoch 13/30
+360/360 - 1s - 4ms/step - loss: 0.0300 - val_loss: 0.0297
+Epoch 14/30
+360/360 - 1s - 4ms/step - loss: 0.0301 - val_loss: 0.0296
+Epoch 15/30
+360/360 - 2s - 4ms/step - loss: 0.0300 - val_loss: 0.0297
+Epoch 16/30
+360/360 - 2s - 4ms/step - loss: 0.0300 - val_loss: 0.0298
+Epoch 17/30
+360/360 - 2s - 4ms/step - loss: 0.0300 - val_loss: 0.0297
+Epoch 18/30
+360/360 - 1s - 4ms/step - loss: 0.0300 - val_loss: 0.0296
+Epoch 19/30
+360/360 - 2s - 4ms/step - loss: 0.0299 - val_loss: 0.0296
+Epoch thực chạy 19, epoch tốt nhất 14 (val_loss 0.0296), thời gian 0.5 phút
+  Tính được: R² 0.707 | MAE 5.45 | MSE 63.8 | RMSE 7.99 | MAPE 33.4%
+  Bài báo  : R² 0.70  | MAE 5.51 | MSE 65.8 | RMSE 8.11 | MAPE 37%
+
+=== Bi-LSTM TN1 (seed 42) ===
+Epoch 1/30
+360/360 - 11s - 30ms/step - loss: 0.0348 - val_loss: 0.0316
+Epoch 2/30
+360/360 - 8s - 21ms/step - loss: 0.0311 - val_loss: 0.0302
+Epoch 3/30
+360/360 - 8s - 21ms/step - loss: 0.0308 - val_loss: 0.0308
+Epoch 4/30
+360/360 - 8s - 21ms/step - loss: 0.0306 - val_loss: 0.0297
+Epoch 5/30
+360/360 - 8s - 21ms/step - loss: 0.0304 - val_loss: 0.0300
+Epoch 6/30
+360/360 - 8s - 21ms/step - loss: 0.0304 - val_loss: 0.0299
+Epoch 7/30
+360/360 - 8s - 21ms/step - loss: 0.0303 - val_loss: 0.0304
+Epoch 8/30
+360/360 - 8s - 21ms/step - loss: 0.0302 - val_loss: 0.0299
+Epoch 9/30
+360/360 - 8s - 21ms/step - loss: 0.0302 - val_loss: 0.0297
+Epoch thực chạy 9, epoch tốt nhất 4 (val_loss 0.0297), thời gian 1.2 phút
+  Tính được: R² 0.707 | MAE 5.52 | MSE 63.8 | RMSE 7.99 | MAPE 35.9%
+  Bài báo  : R² 0.70  | MAE 5.51 | MSE 65.6 | RMSE 8.09 | MAPE 37%
+
+=== CNN+Bi-LSTM TN1 (seed 42) ===
+Epoch 1/30
+360/360 - 8s - 21ms/step - loss: 0.0431 - val_loss: 0.0395
+Epoch 2/30
+360/360 - 5s - 15ms/step - loss: 0.0371 - val_loss: 0.0344
+Epoch 3/30
+360/360 - 5s - 15ms/step - loss: 0.0341 - val_loss: 0.0355
+Epoch 4/30
+360/360 - 5s - 15ms/step - loss: 0.0331 - val_loss: 0.0321
+Epoch 5/30
+360/360 - 6s - 15ms/step - loss: 0.0322 - val_loss: 0.0338
+Epoch 6/30
+360/360 - 6s - 15ms/step - loss: 0.0319 - val_loss: 0.0317
+Epoch 7/30
+360/360 - 6s - 15ms/step - loss: 0.0314 - val_loss: 0.0317
+Epoch 8/30
+360/360 - 6s - 15ms/step - loss: 0.0310 - val_loss: 0.0311
+Epoch 9/30
+360/360 - 6s - 15ms/step - loss: 0.0308 - val_loss: 0.0300
+Epoch 10/30
+360/360 - 6s - 15ms/step - loss: 0.0308 - val_loss: 0.0303
+Epoch 11/30
+360/360 - 6s - 16ms/step - loss: 0.0308 - val_loss: 0.0299
+Epoch 12/30
+360/360 - 6s - 16ms/step - loss: 0.0306 - val_loss: 0.0300
+Epoch 13/30
+360/360 - 6s - 16ms/step - loss: 0.0306 - val_loss: 0.0301
+Epoch 14/30
+360/360 - 6s - 16ms/step - loss: 0.0305 - val_loss: 0.0298
+Epoch 15/30
+360/360 - 10s - 28ms/step - loss: 0.0303 - val_loss: 0.0297
+Epoch 16/30
+360/360 - 13s - 35ms/step - loss: 0.0303 - val_loss: 0.0298
+Epoch 17/30
+360/360 - 13s - 37ms/step - loss: 0.0303 - val_loss: 0.0298
+Epoch 18/30
+360/360 - 21s - 57ms/step - loss: 0.0303 - val_loss: 0.0302
+Epoch 19/30
+360/360 - 20s - 55ms/step - loss: 0.0302 - val_loss: 0.0303
+Epoch 20/30
+360/360 - 22s - 60ms/step - loss: 0.0302 - val_loss: 0.0306
+Epoch thực chạy 20, epoch tốt nhất 15 (val_loss 0.0297), thời gian 3.1 phút
+  Tính được: R² 0.709 | MAE 5.49 | MSE 63.3 | RMSE 7.96 | MAPE 35.8%
+  Bài báo  : R² 0.70  | MAE 5.52 | MSE 65.4 | RMSE 8.08 | MAPE 37%
+
+=== LSTM TN2 (seed 42) ===
+Epoch 1/30
+477/477 - 8s - 17ms/step - loss: 0.0364 - val_loss: 0.0295
+Epoch 2/30
+477/477 - 8s - 18ms/step - loss: 0.0309 - val_loss: 0.0294
+Epoch 3/30
+477/477 - 9s - 20ms/step - loss: 0.0301 - val_loss: 0.0296
+Epoch 4/30
+477/477 - 7s - 14ms/step - loss: 0.0299 - val_loss: 0.0293
+Epoch 5/30
+477/477 - 10s - 22ms/step - loss: 0.0298 - val_loss: 0.0294
+Epoch 6/30
+477/477 - 10s - 20ms/step - loss: 0.0297 - val_loss: 0.0293
+Epoch 7/30
+477/477 - 11s - 23ms/step - loss: 0.0297 - val_loss: 0.0293
+Epoch 8/30
+477/477 - 10s - 21ms/step - loss: 0.0297 - val_loss: 0.0295
+Epoch 9/30
+477/477 - 9s - 19ms/step - loss: 0.0297 - val_loss: 0.0294
+Epoch thực chạy 9, epoch tốt nhất 4 (val_loss 0.0293), thời gian 1.4 phút
+  Tính được: R² 0.612 | MAE 5.98 | MSE 79.6 | RMSE 8.92 | MAPE 32.7%
+  Bài báo  : R² 0.62  | MAE 5.36 | MSE 68.4 | RMSE 8.27 | MAPE 29%
+
+=== Bi-LSTM TN2 (seed 42) ===
+Epoch 1/30
+477/477 - 31s - 64ms/step - loss: 0.0335 - val_loss: 0.0299
+Epoch 2/30
+477/477 - 25s - 52ms/step - loss: 0.0305 - val_loss: 0.0297
+Epoch 3/30
+477/477 - 24s - 49ms/step - loss: 0.0301 - val_loss: 0.0295
+Epoch 4/30
+477/477 - 40s - 84ms/step - loss: 0.0299 - val_loss: 0.0293
+Epoch 5/30
+477/477 - 24s - 50ms/step - loss: 0.0298 - val_loss: 0.0292
+Epoch 6/30
+477/477 - 41s - 86ms/step - loss: 0.0298 - val_loss: 0.0293
+Epoch 7/30
+477/477 - 39s - 82ms/step - loss: 0.0297 - val_loss: 0.0293
+Epoch 8/30
+477/477 - 42s - 87ms/step - loss: 0.0297 - val_loss: 0.0292
+Epoch 9/30
+477/477 - 42s - 89ms/step - loss: 0.0297 - val_loss: 0.0294
+Epoch 10/30
+477/477 - 39s - 81ms/step - loss: 0.0296 - val_loss: 0.0293
+Epoch thực chạy 10, epoch tốt nhất 5 (val_loss 0.0292), thời gian 6.1 phút
+  Tính được: R² 0.615 | MAE 5.95 | MSE 79.0 | RMSE 8.89 | MAPE 32.8%
+  Bài báo  : R² 0.62  | MAE 5.38 | MSE 68.6 | RMSE 8.28 | MAPE 29%
+
+=== CNN+Bi-LSTM TN2 (seed 42) ===
+Epoch 1/30
+477/477 - 24s - 51ms/step - loss: 0.0420 - val_loss: 0.0327
+Epoch 2/30
+477/477 - 35s - 73ms/step - loss: 0.0357 - val_loss: 0.0328
+Epoch 3/30
+477/477 - 21s - 43ms/step - loss: 0.0331 - val_loss: 0.0327
+Epoch 4/30
+477/477 - 20s - 43ms/step - loss: 0.0316 - val_loss: 0.0311
+Epoch 5/30
+477/477 - 20s - 42ms/step - loss: 0.0312 - val_loss: 0.0299
+Epoch 6/30
+477/477 - 21s - 44ms/step - loss: 0.0308 - val_loss: 0.0303
+Epoch 7/30
+477/477 - 18s - 38ms/step - loss: 0.0305 - val_loss: 0.0298
+Epoch 8/30
+477/477 - 20s - 42ms/step - loss: 0.0303 - val_loss: 0.0299
+Epoch 9/30
+477/477 - 21s - 43ms/step - loss: 0.0303 - val_loss: 0.0300
+Epoch 10/30
+477/477 - 21s - 43ms/step - loss: 0.0300 - val_loss: 0.0307
+Epoch 11/30
+477/477 - 20s - 43ms/step - loss: 0.0302 - val_loss: 0.0301
+Epoch 12/30
+477/477 - 20s - 43ms/step - loss: 0.0299 - val_loss: 0.0299
+Epoch thực chạy 12, epoch tốt nhất 7 (val_loss 0.0298), thời gian 4.4 phút
+  Tính được: R² 0.615 | MAE 5.98 | MSE 79.0 | RMSE 8.89 | MAPE 32.9%
+  Bài báo  : R² 0.62  | MAE 5.37 | MSE 67.5 | RMSE 8.21 | MAPE 29%
+
+      model exp  seed  epochs_run  best_epoch  best_val_loss  time_train_min  n_eval     R2    MAE     MSE   RMSE    MAPE
+       LSTM tn1    42          19          14        0.02960            0.49    8328 0.7065 5.4454 63.8213 7.9888 33.4021
+    Bi-LSTM tn1    42           9           4        0.02973            1.20    8328 0.7067 5.5152 63.7922 7.9870 35.8756
+CNN+Bi-LSTM tn1    42          20          15        0.02975            3.08    8328 0.7087 5.4923 63.3424 7.9588 35.7768
+       LSTM tn2    42           9           4        0.02928            1.39    7128 0.6121 5.9791 79.6134 8.9226 32.6818
+    Bi-LSTM tn2    42          10           5        0.02922            6.09    7128 0.6152 5.9533 78.9736 8.8867 32.7946
+CNN+Bi-LSTM tn2    42          12           7        0.02982            4.35    7128 0.6151 5.9844 79.0117 8.8889 32.8738

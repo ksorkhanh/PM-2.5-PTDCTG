@@ -1,0 +1,39 @@
+TensorFlow 2.22.1, Keras 3.16.0
+
+=== CNN+Bi-LSTM TN1 (seed 7) ===
+Epoch 1/30
+360/360 - 8s - 23ms/step - loss: 0.0430 - val_loss: 0.0395
+Epoch 2/30
+360/360 - 6s - 18ms/step - loss: 0.0378 - val_loss: 0.0345
+Epoch 3/30
+360/360 - 7s - 18ms/step - loss: 0.0340 - val_loss: 0.0329
+Epoch 4/30
+360/360 - 7s - 20ms/step - loss: 0.0328 - val_loss: 0.0370
+Epoch 5/30
+360/360 - 8s - 21ms/step - loss: 0.0325 - val_loss: 0.0327
+Epoch 6/30
+360/360 - 8s - 23ms/step - loss: 0.0320 - val_loss: 0.0318
+Epoch 7/30
+360/360 - 9s - 24ms/step - loss: 0.0314 - val_loss: 0.0316
+Epoch 8/30
+360/360 - 7s - 20ms/step - loss: 0.0312 - val_loss: 0.0309
+Epoch 9/30
+360/360 - 7s - 19ms/step - loss: 0.0311 - val_loss: 0.0302
+Epoch 10/30
+360/360 - 7s - 19ms/step - loss: 0.0309 - val_loss: 0.0300
+Epoch 11/30
+360/360 - 7s - 19ms/step - loss: 0.0307 - val_loss: 0.0307
+Epoch 12/30
+360/360 - 7s - 20ms/step - loss: 0.0306 - val_loss: 0.0307
+Epoch 13/30
+360/360 - 7s - 19ms/step - loss: 0.0306 - val_loss: 0.0301
+Epoch 14/30
+360/360 - 7s - 19ms/step - loss: 0.0305 - val_loss: 0.0301
+Epoch 15/30
+360/360 - 7s - 19ms/step - loss: 0.0305 - val_loss: 0.0301
+Epoch thực chạy 15, epoch tốt nhất 10 (val_loss 0.0300), thời gian 1.8 phút
+  Tính được: R² 0.702 | MAE 5.54 | MSE 64.9 | RMSE 8.06 | MAPE 35.7%
+  Bài báo  : R² 0.70  | MAE 5.52 | MSE 65.4 | RMSE 8.08 | MAPE 37%
+
+      model exp  seed  epochs_run  best_epoch  best_val_loss  time_train_min  n_eval     R2    MAE     MSE   RMSE    MAPE
+CNN+Bi-LSTM tn1     7          15          10           0.03            1.82    8328 0.7015 5.5359 64.9078 8.0565 35.7254

@@ -1,0 +1,768 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .pm { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+  .pm h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; line-height: 1.2; }
+  .pm h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+  .pm h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .pm p { margin: 0; line-height: 1.55; }
+  .pm-muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .pm-lede { font-size: var(--cds-font-size-body); max-width: 72ch; }
+  .pm-num { font-variant-numeric: tabular-nums; }
+  .pm-nav { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); }
+  .pm-nav a { color: var(--color-fg-muted); text-decoration: none; border-bottom: 1px solid var(--color-border-line); }
+  .pm-nav a:hover { color: var(--color-fg); }
+  .pm-section { display: flex; flex-direction: column; gap: var(--cds-gap-md); scroll-margin-top: 12px; }
+  .pm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--cds-gap-md); }
+  .pm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: var(--cds-gap-md); }
+  .pm-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+  .pm-kpi-v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .pm-chart { position: relative; width: 100%; min-height: 260px; }
+  .pm-chart svg { display: block; width: 100%; overflow: visible; }
+  .pm-chart .tick text, .pm-axis-label { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .pm-chart .domain, .pm-chart .tick line { stroke: var(--cds-chart-axis); }
+  .pm-grid-line line { stroke: var(--cds-chart-grid); }
+  .pm-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 8px; font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 5; }
+  .pm-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); align-items: center; }
+  .pm-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--sw); }
+  .pm-legend .pm-ref::before { height: 0; border-top: 2px dashed var(--cds-chart-reference); border-radius: 0; background: none; width: 14px; vertical-align: 3px; }
+  .pm-table-wrap { overflow-x: auto; }
+  .pm table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .pm th, .pm td { padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); text-align: right; vertical-align: top; }
+  .pm th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+  .pm th:first-child, .pm td:first-child, .pm .pm-left { text-align: left; }
+  .pm td.pm-wrap { white-space: normal; text-align: left; min-width: 220px; }
+  .pm .pm-bad { color: var(--color-bad); }
+  .pm .pm-ok { color: var(--color-ok); }
+  .pm .pm-warn { color: var(--color-warn); }
+  .pm-steps { margin: 0; padding-left: 1.4em; display: grid; gap: var(--cds-gap-sm); }
+  .pm-steps li { line-height: 1.5; }
+  .pm-steps code, .pm code { font-size: 0.92em; background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: 4px; padding: 0 4px; }
+  .pm-list { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; line-height: 1.5; }
+  .pm-fig { margin: 0; display: flex; flex-direction: column; gap: var(--cds-gap-xs); }
+  .pm-fig img { width: 100%; height: auto; border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); background: #fff; }
+  .pm-fig figcaption { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .pm-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
+  .pm details summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+</style>
+
+<div class="pm" data-read lang="vi">
+
+  <header class="pm-section" id="tong-quan">
+    <h1>Tái lập dự báo PM2.5 theo giờ ở TP.HCM</h1>
+    <p class="pm-lede">Tái lập bài báo của Nguyen và cộng sự (2024, JEELM 32(4)): dự báo PM2.5 giờ kế tiếp từ 24 giờ trước, so sánh 6 mô hình trong 2 thí nghiệm, rồi tính VN_AQI.
+      <b data-draw="best-model" data-source="overview" data-field="best_tn1_model" data-row="0">—</b> có RMSE thấp nhất ở TN1
+      (<span data-draw="best-rmse" data-source="overview" data-field="best_tn1_rmse" data-row="0">—</span> µg/m³), nhưng 5 mô hình (trừ ARIMA) chỉ chênh nhau
+      <b data-draw="model-range" data-source="overview" data-field="khoang_rmse_mo_hinh_tn1" data-row="0">—</b> RMSE, nhỏ hơn mức dao động
+      <b data-draw="seed-range" data-source="overview" data-field="khoang_rmse_seed" data-row="0">—</b> khi chỉ đổi seed. Mô hình tốt nhất cũng chỉ giảm RMSE
+      <b data-draw="vs-base" data-source="overview" data-field="giam_rmse_toi_da_tn1_pct" data-row="0">—</b>% so với dự báo "giờ sau = giờ trước".</p>
+    <nav class="pm-nav" aria-label="Mục lục">
+      <a href="#quy-trinh">Quy trình</a><a href="#du-lieu">Dữ liệu</a><a href="#bang-2">Bảng 2</a><a href="#mo-hinh">Kết quả mô hình</a>
+      <a href="#seed">Độ ổn định theo seed</a><a href="#gio-cao">Giờ ô nhiễm cao</a><a href="#aqi">VN_AQI</a><a href="#khac-bai">Khác bài báo</a>
+      <a href="#quyet-dinh">Quyết định</a><a href="#hinh">Hình</a>
+    </nav>
+    <div class="pm-kpis">
+      <div class="pm-card" id="kpi-hours" data-embeddable><span class="pm-muted">Tổng số giờ 2018–2022</span>
+        <span class="pm-kpi-v" data-draw="k-hours" data-source="overview" data-field="tong_gio" data-row="0">—</span>
+        <span class="pm-muted">hợp lệ <span data-draw="k-valid" data-source="overview" data-field="gio_hop_le" data-row="0">—</span> giờ</span></div>
+      <div class="pm-card" id="kpi-missing" data-embeddable><span class="pm-muted">Tỷ lệ thiếu dữ liệu</span>
+        <span class="pm-kpi-v"><span data-draw="k-miss" data-source="overview" data-field="ty_le_thieu" data-row="0">—</span>%</span>
+        <span class="pm-muted">bài báo ghi khoảng 3%</span></div>
+      <div class="pm-card" id="kpi-baddays" data-embeddable><span class="pm-muted">Ngày xấu (trên 10 giờ thiếu)</span>
+        <span class="pm-kpi-v" data-draw="k-bad" data-source="overview" data-field="ngay_xau" data-row="0">—</span>
+        <span class="pm-muted">riêng năm 2022: <span data-draw="k-bad22" data-source="overview" data-field="ngay_xau_2022" data-row="0">—</span> ngày</span></div>
+      <div class="pm-card" id="kpi-outliers" data-embeddable><span class="pm-muted">Giờ ngoại lai bị loại (&gt; 200 µg/m³)</span>
+        <span class="pm-kpi-v" data-draw="k-out" data-source="overview" data-field="ngoai_lai_loai" data-row="0">—</span>
+        <span class="pm-muted">tái lập đúng max theo năm của bài</span></div>
+      <div class="pm-card" id="kpi-best" data-embeddable><span class="pm-muted">RMSE tốt nhất, TN1 (µg/m³)</span>
+        <span class="pm-kpi-v" data-draw="k-best" data-source="overview" data-field="best_tn1_rmse" data-row="0">—</span>
+        <span class="pm-muted">mốc "giờ trước": <span data-draw="k-base" data-source="overview" data-field="rmse_moc_tn1" data-row="0">—</span></span></div>
+      <div class="pm-card" id="kpi-seed" data-embeddable><span class="pm-muted">Dao động RMSE theo seed</span>
+        <span class="pm-kpi-v" data-draw="k-seed" data-source="overview" data-field="khoang_rmse_seed" data-row="0">—</span>
+        <span class="pm-muted">so với chênh giữa mô hình: <span data-draw="k-mrange" data-source="overview" data-field="khoang_rmse_mo_hinh_tn1" data-row="0">—</span></span></div>
+    </div>
+  </header>
+
+  <section class="pm-section" id="quy-trinh">
+    <h2>Quy trình 11 giai đoạn</h2>
+    <p class="pm-muted">Mỗi giai đoạn là một script trong <code>src/</code>, dừng ở một checkpoint để người duyệt kiểm tra. Nhật ký ở PROGRESS.md, quyết định ở DECISIONS.md.</p>
+    <div class="pm-card">
+      <ol class="pm-steps" start="0">
+        <li><b>Môi trường</b> — Python 3.12, TensorFlow chạy trên CPU (Windows không hỗ trợ GPU). <code>00_check_env.py</code></li>
+        <li><b>Tải và ghép dữ liệu</b> — file YTD 2017–2022 của Đại sứ quán Mỹ (bản lưu AirNow trên GitHub); giá trị hợp lệ khi QC = Valid và &gt; 0. <code>01_download.py</code></li>
+        <li><b>Lọc ngoại lai, ngày xấu, điền thiếu</b> — loại giờ &gt; 200 µg/m³ (thay Hampel), đánh dấu ngày thiếu trên 10 giờ, nội suy theo thời gian. <code>02_clean.py</code></li>
+        <li><b>Mô tả dữ liệu</b> — Bảng 2, Kruskal–Wallis, biến động theo tháng và giờ, ghi chú COVID-19. <code>03_describe.py</code></li>
+        <li><b>Dữ liệu học có giám sát</b> — cửa sổ 24 giờ, MinMaxScaler fit chỉ trên tập huấn luyện, validation 10% cuối. <code>04_prepare.py</code></li>
+        <li><b>ARIMA</b> — auto_arima chọn bậc, dự báo từng giờ với tham số cố định. <code>05_arima.py</code></li>
+        <li><b>LR và RF</b> — đúng siêu tham số Bảng 1 của bài. <code>06_lr_rf.py</code></li>
+        <li><b>LSTM, Bi-LSTM, CNN+Bi-LSTM</b> — kiến trúc theo Bảng 1 / Hình 4, early stopping. <code>07_deep.py</code></li>
+        <li><b>Đánh giá tổng hợp</b> — Bảng 3, mốc "giờ sau = giờ trước", giờ ô nhiễm cao, MAPE theo tháng, độ nhạy tập đánh giá. <code>08_evaluate.py</code></li>
+        <li><b>VN_AQI</b> — Nowcast và AQI theo QĐ 1459/QĐ-TCMT (đã đối chiếu văn bản gốc), 8 test đơn vị, AQI giờ và ngày. <code>aqi.py</code>, <code>09_aqi.py</code></li>
+        <li><b>Độ ổn định, báo cáo, notebook</b> — chạy lại CNN+Bi-LSTM với 2 seed khác, REPORT.md, notebook chạy từ đầu không lỗi. <code>10_stability.py</code>, <code>make_notebook.py</code></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="pm-section" id="du-lieu">
+    <h2>Dữ liệu</h2>
+    <div class="pm-grid">
+      <div class="pm-card" id="card-missing" data-embeddable>
+        <h3>Tỷ lệ thiếu dữ liệu theo tháng (%)</h3>
+        <p class="pm-muted">Ô càng đậm càng thiếu nhiều. Năm 2022, tập kiểm tra của TN2, thiếu nặng nhất ở tháng 10–11.</p>
+        <div class="pm-chart" data-draw="missing-heat" data-source="missing_month" role="img" aria-label="Bản đồ nhiệt tỷ lệ thiếu dữ liệu theo năm và tháng"></div>
+      </div>
+      <div class="pm-card" id="card-monthly" data-embeddable>
+        <h3>PM2.5 trung bình theo tháng (µg/m³)</h3>
+        <p class="pm-muted">Mùa khô (tháng 11–2) cao, mùa mưa thấp. Tháng 7–9/2021 thấp bất thường do giãn cách COVID-19.</p>
+        <div class="pm-legend" data-draw="monthly-legend"></div>
+        <div class="pm-chart" data-draw="monthly-chart" data-source="monthly_mean" role="img" aria-label="Đường PM2.5 trung bình theo tháng cho từng năm 2018–2022"></div>
+      </div>
+      <div class="pm-card" id="card-diurnal" data-embeddable>
+        <h3>PM2.5 trung bình theo giờ trong ngày (µg/m³)</h3>
+        <p class="pm-muted">Thấp nhất lúc rạng sáng, đỉnh vào buổi sáng. Bài báo ghi đỉnh lúc 9h.</p>
+        <div class="pm-chart" data-draw="diurnal-chart" data-source="diurnal" role="img" aria-label="Đường PM2.5 trung bình theo giờ trong ngày"></div>
+      </div>
+    </div>
+    <div class="pm-card" id="card-by-year" data-embeddable>
+      <h3>Theo năm</h3>
+      <div class="pm-table-wrap">
+        <table data-source="by_year" data-row-key="nam">
+          <thead><tr><th data-field="nam">Năm</th><th data-field="so_gio">Số giờ</th><th data-field="hop_le">Hợp lệ</th><th data-field="ty_le_thieu">Thiếu (%)</th><th data-field="ngay_xau">Ngày xấu</th><th data-field="tb_gio">TB giờ (µg/m³)</th><th data-field="max_sau_loc">Max sau lọc</th><th data-field="max_bai_bao">Max bài báo</th></tr></thead>
+          <tbody data-draw="by-year-rows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="pm-grid">
+      <div class="pm-card" id="card-outliers" data-embeddable>
+        <h3>Các giờ bị loại vì vượt 200 µg/m³</h3>
+        <div class="pm-table-wrap">
+          <table data-source="outliers" data-row-key="thoi_diem">
+            <thead><tr><th data-field="thoi_diem">Thời điểm</th><th data-field="pm25_raw">PM2.5 (µg/m³)</th></tr></thead>
+            <tbody data-draw="outlier-rows"></tbody>
+          </table>
+        </div>
+        <p class="pm-muted">Bộ lọc Hampel 5×MAD (phương án ban đầu) loại cả các đỉnh thật mà bài giữ lại; ngưỡng 200 được chọn để tái lập max của bài.</p>
+      </div>
+      <figure class="pm-fig pm-card" id="fig-outliers" data-embeddable>
+        <img src="/_blob/23b0676415b2ea87c1f4b48bcec626ad" alt="Chuỗi PM2.5 tuần 04–11/11/2019, hai đỉnh 437 và 377 µg/m³ bị loại">
+        <figcaption>Tuần có hai đỉnh bất thường ngày 08/11/2019.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="pm-section" id="bang-2">
+    <h2>Thống kê mô tả so với Bảng 2 của bài</h2>
+    <p class="pm-muted">Tính trên chuỗi đã lọc, trước khi điền thiếu. Ô lệch bài trên 5% được tô màu.</p>
+    <div class="pm-card" id="card-table2" data-embeddable>
+      <div class="pm-controls">
+        <select class="dash-select" id="t2-kind" aria-label="Loại số liệu">
+          <option value="gio">Số liệu theo giờ</option>
+          <option value="24h">Trung bình 24 giờ</option>
+        </select>
+      </div>
+      <div class="pm-table-wrap">
+        <table data-source="table2" data-row-key="key">
+          <thead><tr><th data-field="giai_doan">Giai đoạn</th><th data-field="chi_so">Chỉ số</th><th data-field="tinh_duoc">Tính được</th><th data-field="bai_bao">Bài báo</th><th data-field="chenh_lech">Chênh lệch</th><th data-field="chenh_lech_pct">Chênh lệch (%)</th></tr></thead>
+          <tbody data-draw="table2-rows"></tbody>
+        </table>
+      </div>
+      <p class="pm-muted">Kiểm định Kruskal–Wallis giữa 5 năm cho p ≈ 2,3·10⁻⁷, trái với p &gt; 0,05 của bài (xem REPORT.md).</p>
+    </div>
+  </section>
+
+  <section class="pm-section" id="mo-hinh">
+    <h2>Kết quả 6 mô hình so với Bảng 3 của bài</h2>
+    <p class="pm-muted">Đánh giá trên µg/m³, chỉ các giờ không thuộc ngày xấu. Đường đứt nét là mốc "giờ sau = giờ trước" (không có trong bài).</p>
+    <div class="pm-card" id="card-rmse" data-embeddable>
+      <div class="pm-controls">
+        <select class="dash-select" id="metric-pick" aria-label="Chỉ số">
+          <option value="RMSE">RMSE (µg/m³)</option>
+          <option value="MAE">MAE (µg/m³)</option>
+          <option value="R2">R²</option>
+          <option value="MAPE">MAPE (%)</option>
+        </select>
+        <div class="pm-legend"><span style="--sw: var(--pm-c0)">Bản tái lập</span><span style="--sw: var(--pm-c1)">Bài báo</span><span class="pm-ref">Mốc giờ trước</span></div>
+      </div>
+      <div class="pm-grid">
+        <div><h3>TN1 — kiểm tra năm 2021</h3><div class="pm-chart" data-draw="metric-tn1" data-source="metrics" role="img" aria-label="So sánh chỉ số của 6 mô hình với bài báo, TN1"></div></div>
+        <div><h3>TN2 — kiểm tra năm 2022</h3><div class="pm-chart" data-draw="metric-tn2" data-source="metrics" role="img" aria-label="So sánh chỉ số của 6 mô hình với bài báo, TN2"></div></div>
+      </div>
+      <p class="pm-muted">TN1 khớp bài sát. Ở TN2, mọi mô hình có MAE cao hơn bài khoảng 10–12% theo cùng một kiểu, do tập giờ đánh giá năm 2022 (68 ngày xấu) khác bài.</p>
+    </div>
+    <div class="pm-card" id="card-metrics-table" data-embeddable>
+      <h3>Bảng 3 đầy đủ</h3>
+      <div class="pm-table-wrap">
+        <table data-source="metrics" data-row-key="key">
+          <thead><tr><th data-field="model">Mô hình</th><th data-field="exp">TN</th><th data-field="n_eval">Số giờ</th><th data-field="R2">R²</th><th data-field="R2_bai">R² bài</th><th data-field="MAE">MAE</th><th data-field="MAE_bai">MAE bài</th><th data-field="MSE">MSE</th><th data-field="MSE_bai">MSE bài</th><th data-field="RMSE">RMSE</th><th data-field="RMSE_bai">RMSE bài</th><th data-field="MAPE">MAPE (%)</th><th data-field="MAPE_bai">MAPE bài (%)</th></tr></thead>
+          <tbody data-draw="metrics-rows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="pm-grid">
+      <div class="pm-card" id="card-deep" data-embeddable>
+        <h3>Huấn luyện mô hình học sâu (seed 42)</h3>
+        <div class="pm-table-wrap">
+          <table data-source="deep_training" data-row-key="key">
+            <thead><tr><th data-field="model">Mô hình</th><th data-field="exp">TN</th><th data-field="epochs_run">Epoch chạy</th><th data-field="best_epoch">Epoch tốt nhất</th><th data-field="time_train_min">Thời gian (phút)</th></tr></thead>
+            <tbody data-draw="deep-rows"></tbody>
+          </table>
+        </div>
+        <p class="pm-muted">Tối đa 30 epoch, early stopping sau 5 epoch không cải thiện; huấn luyện trên CPU.</p>
+      </div>
+      <div class="pm-card" id="card-sens" data-embeddable>
+        <h3>Độ nhạy theo tập giờ đánh giá (LR và mốc)</h3>
+        <div class="pm-table-wrap">
+          <table data-source="eval_sensitivity" data-row-key="key">
+            <thead><tr><th data-field="exp">TN</th><th data-field="tap">Tập giờ</th><th data-field="model">Mô hình</th><th data-field="n_gio">Số giờ</th><th data-field="R2">R²</th><th data-field="MAE">MAE</th><th data-field="MAPE">MAPE (%)</th></tr></thead>
+            <tbody data-draw="sens-rows"></tbody>
+          </table>
+        </div>
+        <p class="pm-muted">Tính cả giờ nội suy đưa MAE, MAPE của TN2 về gần bài nhưng R² lại cao hơn bài, nên tập giờ bài dùng không tái lập được chính xác.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pm-section" id="seed">
+    <h2>Độ ổn định theo seed</h2>
+    <div class="pm-grid">
+      <div class="pm-card" id="card-seed-chart" data-embeddable>
+        <h3>RMSE ở TN1: 3 seed của CNN+Bi-LSTM so với 5 mô hình</h3>
+        <p class="pm-muted">Hàng trên: các mô hình (seed 42). Hàng dưới: CNN+Bi-LSTM với 3 seed. Dải mờ là khoảng giữa các mô hình.</p>
+        <div class="pm-chart" data-draw="seed-chart" data-source="seeds metrics" role="img" aria-label="So sánh dao động RMSE theo seed với chênh lệch giữa các mô hình ở TN1" style="min-height: 180px"></div>
+      </div>
+      <div class="pm-card" id="card-seed-table" data-embeddable>
+        <h3>CNN+Bi-LSTM, TN1, theo seed</h3>
+        <div class="pm-table-wrap">
+          <table data-source="seeds" data-row-key="seed">
+            <thead><tr><th data-field="seed">Seed</th><th data-field="epochs_run">Epoch chạy</th><th data-field="R2">R²</th><th data-field="MAE">MAE</th><th data-field="RMSE">RMSE</th><th data-field="MAPE">MAPE (%)</th></tr></thead>
+            <tbody data-draw="seed-rows"></tbody>
+          </table>
+        </div>
+        <p class="pm-muted">Chênh lệch giữa các mô hình nhỏ hơn dao động do seed, nên thứ hạng mô hình (của bài và của bản tái lập) không có ý nghĩa thống kê.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pm-section" id="gio-cao">
+    <h2>Giờ ô nhiễm cao và sai số theo tháng</h2>
+    <div class="pm-grid">
+      <div class="pm-card" id="card-bias" data-embeddable>
+        <h3>Sai số có dấu ở giờ thực đo &gt; 50 µg/m³</h3>
+        <p class="pm-muted">Âm nghĩa là đoán thấp. Mọi mô hình đoán thấp nhiều hơn mốc "giờ trước".</p>
+        <div class="pm-legend"><span style="--sw: var(--pm-c0)">TN1 (2021)</span><span style="--sw: var(--pm-c1)">TN2 (2022)</span></div>
+        <div class="pm-chart" data-draw="bias-chart" data-source="high_pm" role="img" aria-label="Sai số trung bình có dấu ở các giờ ô nhiễm cao theo mô hình"></div>
+      </div>
+      <div class="pm-card" id="card-mape-month" data-embeddable>
+        <h3>MAPE theo tháng, năm 2021 (TN1, %)</h3>
+        <p class="pm-muted">MAPE cao dồn vào tháng 7–9 (giãn cách), khi nồng độ rất thấp; MAE các tháng này lại thấp nhất.</p>
+        <div class="pm-chart" data-draw="mape-heat" data-source="mape_month_2021" role="img" aria-label="Bản đồ nhiệt MAPE theo mô hình và tháng năm 2021"></div>
+      </div>
+    </div>
+    <div class="pm-card" id="card-high-table" data-embeddable>
+      <h3>Chi tiết giờ ô nhiễm cao</h3>
+      <div class="pm-table-wrap">
+        <table data-source="high_pm" data-row-key="key">
+          <thead><tr><th data-field="model">Mô hình</th><th data-field="exp">TN</th><th data-field="n_gio">Số giờ</th><th data-field="MAE">MAE</th><th data-field="sai_so_co_dau">Sai số có dấu</th><th data-field="ty_le_doan_thap">Đoán thấp (%)</th></tr></thead>
+          <tbody data-draw="high-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="pm-section" id="aqi">
+    <h2>VN_AQI từ dự báo CNN+Bi-LSTM</h2>
+    <p class="pm-muted">Ngưỡng PM2.5 theo QĐ 1459/QĐ-TCMT (đã đối chiếu văn bản gốc). AQI giờ dùng Nowcast, AQI ngày dùng trung bình 01:00–00:00.</p>
+    <div class="pm-grid">
+      <div class="pm-card" id="card-aqi-chart" data-embeddable>
+        <h3>Tỷ lệ khớp mức AQI theo giờ (%)</h3>
+        <div class="pm-legend"><span style="--sw: var(--pm-c0)">TN1</span><span style="--sw: var(--pm-c1)">TN2</span><span class="pm-ref">Bài báo (gần đúng)</span></div>
+        <div class="pm-chart" data-draw="aqi-chart" data-source="aqi_hourly" role="img" aria-label="Tỷ lệ khớp mức VN_AQI theo giờ cho từng mức, TN1 và TN2, so với bài báo"></div>
+        <p class="pm-muted">Mức Xấu có dưới 50 giờ nên tỷ lệ không ổn định.</p>
+      </div>
+      <div class="pm-card" id="card-aqi-table" data-embeddable>
+        <h3>Chi tiết theo mức</h3>
+        <div class="pm-table-wrap">
+          <table data-source="aqi_hourly" data-row-key="key">
+            <thead><tr><th data-field="exp">TN</th><th data-field="muc">Mức</th><th data-field="so_gio_thuc_do">Giờ thực đo</th><th data-field="khop">Khớp (%)</th><th data-field="thap_hon">Dự báo thấp hơn (%)</th><th data-field="cao_hon">Dự báo cao hơn (%)</th><th data-field="khop_bai_bao">Bài báo (%)</th></tr></thead>
+            <tbody data-draw="aqi-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="pm-grid">
+      <div class="pm-card" id="card-aqi-daily" data-embeddable>
+        <h3>AQI theo ngày</h3>
+        <div class="pm-table-wrap">
+          <table data-source="aqi_daily" data-row-key="key">
+            <thead><tr><th data-field="exp">TN</th><th data-field="muc">Mức</th><th data-field="so_ngay">Số ngày</th><th data-field="so_ngay_khop">Ngày khớp</th><th data-field="khop">Khớp (%)</th></tr></thead>
+            <tbody data-draw="aqi-daily-rows"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="pm-card" id="card-kem" data-embeddable>
+        <h3>Bài nói TN2 đoán quá cao mức "Kém" vào tháng 1 và 12/2022</h3>
+        <p>Không xác nhận: tỷ lệ giờ "Kém" dự báo thấp hơn thực đo ở cả hai tháng.</p>
+        <div class="pm-table-wrap">
+          <table data-source="kem_2022" data-row-key="thang">
+            <thead><tr><th data-field="thang">Tháng (2022)</th><th data-field="kem_thuc_do">"Kém" thực đo (%)</th><th data-field="kem_du_bao">"Kém" dự báo (%)</th></tr></thead>
+            <tbody data-draw="kem-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pm-section" id="khac-bai">
+    <h2>Những chỗ khác bài báo</h2>
+    <div class="pm-grid">
+      <div class="pm-card">
+        <h3>Lựa chọn khác bài (có lý do)</h3>
+        <ul class="pm-list">
+          <li>Loại ngoại lai bằng ngưỡng &gt; 200 µg/m³ thay cho Hampel; ngưỡng được chọn ngược từ max của bài.</li>
+          <li>Giá trị 0 coi là thiếu, để khớp min = 1 của bài.</li>
+          <li>Điền thiếu bằng nội suy tuyến tính theo thời gian.</li>
+          <li>Ngày xấu giữ trong chuỗi, bỏ khỏi nhãn huấn luyện và đánh giá.</li>
+          <li>MinMaxScaler fit chỉ trên tập huấn luyện (bài fit trên toàn chuỗi, gây rò rỉ).</li>
+          <li>ARIMA dự báo từng giờ với tham số cố định.</li>
+          <li>Không Grid Search cho LR/RF; tham số huấn luyện học sâu tự chọn vì bài không nêu.</li>
+          <li>Thêm mốc so sánh "giờ sau = giờ trước".</li>
+          <li>AQI ngày theo khung 01:00–00:00 của QĐ 1459; AQI giờ dự báo dùng Nowcast trên chuỗi dự báo thuần.</li>
+        </ul>
+      </div>
+      <div class="pm-card">
+        <h3>Kết quả của bài không tái lập được</h3>
+        <ul class="pm-list">
+          <li>Kruskal–Wallis p &gt; 0,05: bản tái lập cho p rất nhỏ.</li>
+          <li>MAE, MSE, MAPE của TN2: bản tái lập cao hơn bài 10–18%.</li>
+          <li>Hình 7 của bài đặt đỉnh AQI tháng 1 vào 16–23h; dữ liệu cho đỉnh lúc 9–11h (nghi lệch trục giờ khoảng 7 giờ).</li>
+          <li>TN2 đoán quá cao mức "Kém" vào tháng 1 và 12/2022: không đúng.</li>
+          <li>Ưu thế của mô hình học sâu: chênh lệch nhỏ hơn dao động theo seed.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pm-section" id="quyet-dinh">
+    <h2>Nhật ký quyết định</h2>
+    <details class="pm-card" id="card-decisions">
+      <summary>Xem toàn bộ quyết định trong DECISIONS.md</summary>
+      <div class="pm-table-wrap">
+        <table data-source="decisions" data-row-key="stt">
+          <thead><tr><th data-field="stt">#</th><th data-field="giai_doan">Giai đoạn</th><th data-field="quyet_dinh">Quyết định</th><th data-field="ly_do">Lý do</th></tr></thead>
+          <tbody data-draw="decision-rows"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="pm-section" id="hinh">
+    <h2>Hình do dự án tạo ra</h2>
+    <div class="pm-grid">
+      <figure class="pm-fig pm-card" id="fig5" data-embeddable><img src="/_blob/31338822fcde8a004de9494bcc9a4743" alt="Hình 5: PM2.5 trung bình theo tháng 2018–2022"><figcaption>Hình 5. Trung bình theo tháng.</figcaption></figure>
+      <figure class="pm-fig pm-card" id="fig6" data-embeddable><img src="/_blob/b5f4b4c1af442b3e0206cad532881a42" alt="Hình 6: PM2.5 theo tháng và giờ"><figcaption>Hình 6. Tháng × giờ và trung bình theo giờ.</figcaption></figure>
+      <figure class="pm-fig pm-card" id="fig7" data-embeddable><img src="/_blob/faa8c6ea6f5aa9a2f877952d6a89963d" alt="Hình 7: VN_AQI giờ trung bình theo tháng và giờ"><figcaption>Hình 7. VN_AQI giờ, thang màu 30–100.</figcaption></figure>
+      <figure class="pm-fig pm-card" id="fig9" data-embeddable><img src="/_blob/3b281f1cdcb658d4672db66dd14ad1d5" alt="Hình 9: trung bình ngày thực đo và dự báo năm 2021"><figcaption>Hình 9. Trung bình ngày năm 2021, 6 mô hình.</figcaption></figure>
+    </div>
+    <figure class="pm-fig pm-card" id="fig8" data-embeddable><img src="/_blob/1b848fa427b8230fcfee529bb786307f" alt="Hình 8: tán xạ thực đo và dự báo, 6 mô hình, 2 thí nghiệm"><figcaption>Hình 8. Thực đo và dự báo theo giờ, có đường 1:1.</figcaption></figure>
+    <div class="pm-grid">
+      <figure class="pm-fig pm-card" id="fig10-tn1" data-embeddable><img src="/_blob/057ed076e0e49706200804235d0834af" alt="Hình 10: ma trận nhầm lẫn mức AQI, TN1"><figcaption>Hình 10. Mức AQI giờ, TN1.</figcaption></figure>
+      <figure class="pm-fig pm-card" id="fig10-tn2" data-embeddable><img src="/_blob/6b9b868ca9e14817e5319c57a138162d" alt="Hình 10: ma trận nhầm lẫn mức AQI, TN2"><figcaption>Hình 10. Mức AQI giờ, TN2.</figcaption></figure>
+      <figure class="pm-fig pm-card" id="fig11-tn1" data-embeddable><img src="/_blob/6f0e205e9603b9a7cf20bd2e5e75842d" alt="Hình 11: tỷ lệ mức AQI theo tháng, TN1"><figcaption>Hình 11. Tỷ lệ mức theo tháng, TN1.</figcaption></figure>
+      <figure class="pm-fig pm-card" id="fig11-tn2" data-embeddable><img src="/_blob/95119de4dedadbaf4ae01301672fe854" alt="Hình 11: tỷ lệ mức AQI theo tháng, TN2"><figcaption>Hình 11. Tỷ lệ mức theo tháng, TN2.</figcaption></figure>
+      <figure class="pm-fig pm-card" id="fig-loss-tn1" data-embeddable><img src="/_blob/c639388a4de7ffef246344e1e0087576" alt="Đường cong loss TN1"><figcaption>Đường cong loss, TN1.</figcaption></figure>
+      <figure class="pm-fig pm-card" id="fig-loss-tn2" data-embeddable><img src="/_blob/9ca71dc816a47ea84784888dabc0bb43" alt="Đường cong loss TN2"><figcaption>Đường cong loss, TN2.</figcaption></figure>
+    </div>
+  </section>
+</div>
+
+<script>
+  // Tiện ích dùng chung
+  const vi = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ' đ'] });
+  const H = {
+    int: vi.format(',d'),
+    f1: vi.format(',.1f'),
+    f2: vi.format(',.2f'),
+    f3: vi.format(',.3f'),
+    num: (v) => (v === null || v === undefined || v === '' ? NaN : +v),
+    MODELS: ['ARIMA', 'LR', 'RF', 'LSTM', 'Bi-LSTM', 'CNN+Bi-LSTM'],
+    BASE: 'Giờ trước (mốc)',
+    TN: { tn1: 'TN1', tn2: 'TN2' },
+    ok: (id) => dash.data(id).status === 'ok',
+    rows: (id) => (dash.data(id).status === 'ok' ? dash.data(id).data : []),
+    unskel: (el, id) => { if (dash.data(id).status !== 'loading') el.classList.remove('dash-skeleton'); },
+    tip(el) {
+      let t = el.querySelector(':scope > .pm-tip');
+      if (!t) { t = document.createElement('div'); t.className = 'pm-tip'; t.hidden = true; el.appendChild(t); }
+      return {
+        show(evt, lines) {
+          t.replaceChildren(...lines.map((s, i) => { const d = document.createElement('div'); d.textContent = s; if (i === 0) d.style.fontWeight = '600'; return d; }));
+          t.hidden = false;
+          const r = el.getBoundingClientRect();
+          let x = evt.clientX - r.left + 12, y = evt.clientY - r.top + 12;
+          if (x + t.offsetWidth > r.width) x = Math.max(0, evt.clientX - r.left - t.offsetWidth - 12);
+          t.style.left = x + 'px'; t.style.top = y + 'px';
+        },
+        hide() { t.hidden = true; },
+      };
+    },
+    status(el, id, msg) {
+      const s = dash.data(id).status;
+      if (s === 'ok') return true;
+      el.replaceChildren();
+      const p = document.createElement('p'); p.className = 'pm-muted';
+      p.textContent = s === 'error' ? (msg || 'Không tải được dữ liệu.') : '—';
+      el.appendChild(p);
+      return false;
+    },
+    cell(tr, text, cls) { const td = document.createElement('td'); td.textContent = text; if (cls) td.className = cls; tr.appendChild(td); return td; },
+    tbody(el, id, rows, keyFn, cellsFn) {
+      if (dash.data(id).status !== 'ok') {
+        el.replaceChildren();
+        if (dash.data(id).status === 'error') { const tr = document.createElement('tr'); const td = H.cell(tr, 'Không tải được dữ liệu.', 'pm-left'); td.colSpan = 20; el.appendChild(tr); }
+        return;
+      }
+      el.replaceChildren(...rows.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(keyFn(r)); cellsFn(tr, r); return tr; }));
+    },
+    axisColor(g) { g.selectAll('text').attr('class', 'pm-axis-tick'); },
+  };
+  H.colors = () => dash.colors;
+  window.pmH = H;
+  // Màu chuỗi dùng trong chú thích HTML
+  const root = document.querySelector('.pm');
+  if (root) { root.style.setProperty('--pm-c0', dash.colors[0]); root.style.setProperty('--pm-c1', dash.colors[1]); }
+</script>
+
+<script>
+  // Phần mở đầu và thẻ số liệu
+  const H = window.pmH;
+  const ov = () => (H.ok('overview') ? dash.data('overview').data[0] : null);
+  const put = (name, fn) => dash.draw(name, (el) => { const r = ov(); el.textContent = r ? fn(r) : '—'; });
+  put('best-model', (r) => r.best_tn1_model);
+  put('best-rmse', (r) => H.f3(r.best_tn1_rmse));
+  put('model-range', (r) => H.f3(r.khoang_rmse_mo_hinh_tn1));
+  put('seed-range', (r) => H.f3(r.khoang_rmse_seed));
+  put('vs-base', (r) => H.f1(r.giam_rmse_toi_da_tn1_pct));
+  put('k-hours', (r) => H.int(r.tong_gio));
+  put('k-valid', (r) => H.int(r.gio_hop_le));
+  put('k-miss', (r) => H.f2(r.ty_le_thieu));
+  put('k-bad', (r) => H.int(r.ngay_xau));
+  put('k-bad22', (r) => H.int(r.ngay_xau_2022));
+  put('k-out', (r) => H.int(r.ngoai_lai_loai));
+  put('k-best', (r) => H.f3(r.best_tn1_rmse));
+  put('k-base', (r) => H.f3(r.rmse_moc_tn1));
+  put('k-seed', (r) => H.f3(r.khoang_rmse_seed));
+  put('k-mrange', (r) => H.f3(r.khoang_rmse_mo_hinh_tn1));
+</script>
+
+<script>
+  // Dữ liệu: bản đồ nhiệt thiếu, trung bình tháng, theo giờ, bảng năm, ngoại lai
+  const H = window.pmH;
+
+  dash.draw('missing-heat', (el) => {
+    if (!H.status(el, 'missing_month')) return;
+    const rows = H.rows('missing_month').map((d) => ({ nam: +d.nam, thang: +d.thang, v: +d.ty_le_thieu, hl: +d.hop_le, sg: +d.so_gio }));
+    const years = [...new Set(rows.map((d) => d.nam))].sort();
+    const W = el.clientWidth, m = { t: 6, r: 4, b: 26, l: 44 }, cw = (W - m.l - m.r) / 12, ch = 30;
+    const Hh = m.t + m.b + ch * years.length;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${Hh}`).attr('height', Hh);
+    const color = d3.scaleSequential([0, 75], d3.interpolateOrRd);
+    const tip = H.tip(el);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (d) => m.l + (d.thang - 1) * cw + 1).attr('y', (d) => m.t + years.indexOf(d.nam) * ch + 1)
+      .attr('width', cw - 2).attr('height', ch - 2).attr('rx', 3).attr('fill', (d) => color(d.v))
+      .on('pointermove', (e, d) => tip.show(e, [`Tháng ${d.thang}/${d.nam}`, `Thiếu ${H.f1(d.v)}%`, `Hợp lệ ${H.int(d.hl)} / ${H.int(d.sg)} giờ`]))
+      .on('pointerleave', () => tip.hide());
+    svg.append('g').selectAll('text').data(rows.filter((d) => d.v >= 10)).join('text')
+      .attr('x', (d) => m.l + (d.thang - 0.5) * cw).attr('y', (d) => m.t + (years.indexOf(d.nam) + 0.5) * ch + 4)
+      .attr('text-anchor', 'middle').attr('font-size', 10).attr('fill', (d) => (d.v > 40 ? '#fff' : '#222'))
+      .style('pointer-events', 'none').text((d) => H.f1(d.v).replace(/,0$/, ''));
+    svg.append('g').selectAll('text').data(years).join('text').attr('class', 'pm-axis-label')
+      .attr('x', m.l - 6).attr('y', (y, i) => m.t + (i + 0.5) * ch + 4).attr('text-anchor', 'end').text((y) => y);
+    svg.append('g').selectAll('text').data(d3.range(1, 13)).join('text').attr('class', 'pm-axis-label')
+      .attr('x', (t) => m.l + (t - 0.5) * cw).attr('y', Hh - 8).attr('text-anchor', 'middle').text((t) => (cw < 22 && t % 2 === 0 ? '' : 'T' + t));
+  });
+
+  const YEAR_COLORS = () => dash.colors;
+  dash.draw('monthly-legend', (el) => {
+    const years = [...new Set(H.rows('monthly_mean').map((d) => +d.nam))].sort();
+    el.replaceChildren(...years.map((y, i) => { const s = document.createElement('span'); s.style.setProperty('--sw', YEAR_COLORS()[i % YEAR_COLORS().length]); s.textContent = y; return s; }));
+  });
+  dash.draw('monthly-chart', (el) => {
+    if (!H.status(el, 'monthly_mean')) return;
+    const rows = H.rows('monthly_mean').map((d) => ({ nam: +d.nam, thang: +d.thang, v: +d.pm25 }));
+    const years = [...new Set(rows.map((d) => d.nam))].sort();
+    const W = el.clientWidth, Hh = 260, m = { t: 10, r: 10, b: 26, l: 34 };
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${Hh}`).attr('height', Hh);
+    const x = d3.scaleLinear([1, 12], [m.l, W - m.r]);
+    const y = d3.scaleLinear([0, d3.max(rows, (d) => d.v) * 1.08], [Hh - m.b, m.t]).nice();
+    svg.append('g').attr('class', 'pm-grid-line').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${Hh - m.b})`).call(d3.axisBottom(x).ticks(12).tickFormat((t) => (W < 360 && t % 2 === 0 ? '' : 'T' + t)));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5)).call((g) => g.select('.domain').remove());
+    svg.append('rect').attr('x', x(6.5)).attr('width', x(9.5) - x(6.5)).attr('y', m.t).attr('height', Hh - m.b - m.t).attr('fill', 'var(--cds-chart-muted)').attr('opacity', 0.15);
+    const line = d3.line().x((d) => x(d.thang)).y((d) => y(d.v));
+    years.forEach((yr, i) => {
+      const s = rows.filter((d) => d.nam === yr).sort((a, b) => a.thang - b.thang);
+      svg.append('path').datum(s).attr('fill', 'none').attr('stroke-width', yr === 2021 ? 2.5 : 1.5).style('stroke', YEAR_COLORS()[i % YEAR_COLORS().length]).attr('d', line);
+    });
+    const tip = H.tip(el);
+    svg.append('g').selectAll('circle').data(rows).join('circle').attr('r', 3).attr('cx', (d) => x(d.thang)).attr('cy', (d) => y(d.v))
+      .style('fill', (d) => YEAR_COLORS()[years.indexOf(d.nam) % YEAR_COLORS().length])
+      .on('pointermove', (e, d) => tip.show(e, [`Tháng ${d.thang}/${d.nam}`, `${H.f1(d.v)} µg/m³`])).on('pointerleave', () => tip.hide());
+  });
+
+  dash.draw('diurnal-chart', (el) => {
+    if (!H.status(el, 'diurnal')) return;
+    const rows = H.rows('diurnal').map((d) => ({ g: +d.gio, v: +d.pm25 }));
+    const W = el.clientWidth, Hh = 240, m = { t: 14, r: 10, b: 26, l: 34 };
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${Hh}`).attr('height', Hh);
+    const x = d3.scaleLinear([0, 23], [m.l, W - m.r]);
+    const y = d3.scaleLinear([d3.min(rows, (d) => d.v) * 0.9, d3.max(rows, (d) => d.v) * 1.05], [Hh - m.b, m.t]).nice();
+    svg.append('g').attr('class', 'pm-grid-line').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${Hh - m.b})`).call(d3.axisBottom(x).tickValues(d3.range(0, 24, W < 360 ? 4 : 2)).tickFormat((t) => t + 'h'));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5)).call((g) => g.select('.domain').remove());
+    svg.append('path').datum(rows).attr('fill', 'none').attr('stroke-width', 2).style('stroke', dash.colors[0]).attr('d', d3.line().x((d) => x(d.g)).y((d) => y(d.v)));
+    const top = rows.reduce((a, b) => (b.v > a.v ? b : a));
+    svg.append('text').attr('class', 'pm-axis-label').attr('x', x(top.g)).attr('y', y(top.v) - 8).attr('text-anchor', 'middle').text(`đỉnh ${top.g}h: ${H.f1(top.v)}`);
+    const tip = H.tip(el);
+    svg.append('g').selectAll('circle').data(rows).join('circle').attr('r', 3).attr('cx', (d) => x(d.g)).attr('cy', (d) => y(d.v)).style('fill', dash.colors[0])
+      .on('pointermove', (e, d) => tip.show(e, [`${d.g}h`, `${H.f1(d.v)} µg/m³`])).on('pointerleave', () => tip.hide());
+  });
+
+  dash.draw('by-year-rows', (el) => H.tbody(el, 'by_year', H.rows('by_year'), (r) => String(r.nam), (tr, r) => {
+    H.cell(tr, String(r.nam)); H.cell(tr, H.int(r.so_gio)); H.cell(tr, H.int(r.hop_le));
+    H.cell(tr, H.f2(r.ty_le_thieu), +r.ty_le_thieu > 10 ? 'pm-bad' : ''); H.cell(tr, H.int(r.ngay_xau));
+    H.cell(tr, H.f2(r.tb_gio)); H.cell(tr, H.int(r.max_sau_loc), +r.max_sau_loc === +r.max_bai_bao ? 'pm-ok' : 'pm-bad'); H.cell(tr, H.int(r.max_bai_bao));
+  }));
+
+  dash.draw('outlier-rows', (el) => H.tbody(el, 'outliers', H.rows('outliers'), (r) => r.thoi_diem, (tr, r) => {
+    H.cell(tr, r.thoi_diem); H.cell(tr, H.int(r.pm25_raw));
+  }));
+</script>
+
+<script>
+  // Bảng 2
+  const H = window.pmH;
+  dash.draw('table2-rows', (el) => {
+    const sel = document.getElementById('t2-kind');
+    const kind = sel ? sel.value : 'gio';
+    if (sel && !sel.dataset.bound) { sel.dataset.bound = '1'; sel.addEventListener('change', () => dash.draw('table2-rows')); }
+    const NAMES = { mean: 'Trung bình', sd: 'Độ lệch chuẩn', median: 'Trung vị', min: 'Min', max: 'Max' };
+    const rows = H.rows('table2').filter((r) => r.loai === kind);
+    H.tbody(el, 'table2', rows, (r) => r.key, (tr, r) => {
+      const big = Math.abs(+r.chenh_lech_pct) > 5;
+      H.cell(tr, r.giai_doan); H.cell(tr, NAMES[r.chi_so] || r.chi_so, 'pm-left');
+      H.cell(tr, H.f2(r.tinh_duoc)); H.cell(tr, H.f2(r.bai_bao));
+      H.cell(tr, (+r.chenh_lech > 0 ? '+' : '') + H.f2(r.chenh_lech), big ? 'pm-bad' : '');
+      H.cell(tr, (+r.chenh_lech_pct > 0 ? '+' : '') + H.f1(r.chenh_lech_pct), big ? 'pm-bad' : '');
+    });
+  });
+</script>
+
+<script>
+  // Kết quả mô hình
+  const H = window.pmH;
+  const pickMetric = () => { const s = document.getElementById('metric-pick'); return s ? s.value : 'RMSE'; };
+  const picker = document.getElementById('metric-pick');
+  if (picker) picker.addEventListener('change', () => { dash.draw('metric-tn1'); dash.draw('metric-tn2'); });
+
+  function metricChart(el, exp) {
+    if (!H.status(el, 'metrics')) return;
+    const k = pickMetric();
+    const fmt = k === 'R2' ? H.f3 : k === 'MAPE' ? H.f1 : H.f2;
+    const all = H.rows('metrics').filter((r) => r.exp === exp);
+    const base = all.find((r) => r.model === H.BASE);
+    const rows = H.MODELS.map((m) => all.find((r) => r.model === m)).filter(Boolean);
+    const W = el.clientWidth, band = 34, m = { t: 8, r: 46, b: 24, l: 92 }, Hh = m.t + m.b + band * rows.length;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${Hh}`).attr('height', Hh);
+    const vals = rows.flatMap((r) => [+r[k], +r[k + '_bai']]).concat(base ? [+base[k]] : []);
+    const lo = k === 'R2' ? Math.min(...vals) - 0.05 : Math.min(...vals) * 0.85;
+    const x = d3.scaleLinear([lo, Math.max(...vals) * (k === 'R2' ? 1.01 : 1.04)], [m.l, W - m.r]);
+    const y = d3.scaleBand(rows.map((r) => r.model), [m.t, Hh - m.b]).padding(0.2);
+    const y2 = d3.scaleBand(['ours', 'paper'], [0, y.bandwidth()]).padding(0.08);
+    svg.append('g').attr('class', 'pm-grid-line').attr('transform', `translate(0,${Hh - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 110))).tickSize(-(Hh - m.t - m.b)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${Hh - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 110))).tickFormat(fmt));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickSize(0)).call((g) => g.select('.domain').remove());
+    const tip = H.tip(el);
+    const bars = rows.flatMap((r) => [{ r, s: 'ours', v: +r[k] }, { r, s: 'paper', v: +r[k + '_bai'] }]);
+    svg.append('g').selectAll('rect').data(bars).join('rect')
+      .attr('x', x(lo)).attr('y', (d) => y(d.r.model) + y2(d.s)).attr('height', y2.bandwidth())
+      .attr('width', (d) => Math.max(0, x(d.v) - x(lo))).attr('rx', 2)
+      .style('fill', (d) => (d.s === 'ours' ? dash.colors[0] : dash.colors[1]))
+      .on('pointermove', (e, d) => tip.show(e, [`${d.r.model} — ${H.TN[exp]}`, `${d.s === 'ours' ? 'Bản tái lập' : 'Bài báo'}: ${k === 'R2' ? 'R²' : k} = ${fmt(d.v)}`]))
+      .on('pointerleave', () => tip.hide());
+    svg.append('g').selectAll('text').data(bars.filter((d) => d.s === 'ours')).join('text').attr('class', 'pm-axis-label')
+      .attr('x', (d) => x(d.v) + 4).attr('y', (d) => y(d.r.model) + y2('ours') + y2.bandwidth() / 2 + 4).text((d) => fmt(d.v));
+    if (base) {
+      svg.append('line').attr('x1', x(+base[k])).attr('x2', x(+base[k])).attr('y1', m.t).attr('y2', Hh - m.b)
+        .style('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 1.5).attr('stroke-dasharray', '4 3');
+    }
+  }
+  dash.draw('metric-tn1', (el) => metricChart(el, 'tn1'));
+  dash.draw('metric-tn2', (el) => metricChart(el, 'tn2'));
+
+  const order = (r) => (H.MODELS.indexOf(r.model) < 0 ? 99 : H.MODELS.indexOf(r.model));
+  dash.draw('metrics-rows', (el) => {
+    const rows = H.rows('metrics').slice().sort((a, b) => (a.exp < b.exp ? -1 : a.exp > b.exp ? 1 : order(a) - order(b)));
+    H.tbody(el, 'metrics', rows, (r) => r.key, (tr, r) => {
+      const isBase = r.model === H.BASE;
+      const c = (v, f) => (v === null || v === '' || v === undefined ? '' : f(v));
+      H.cell(tr, r.model); H.cell(tr, H.TN[r.exp]); H.cell(tr, H.int(r.n_eval));
+      H.cell(tr, H.f3(r.R2)); H.cell(tr, c(r.R2_bai, H.f2));
+      H.cell(tr, H.f2(r.MAE)); H.cell(tr, c(r.MAE_bai, H.f2));
+      H.cell(tr, H.f1(r.MSE)); H.cell(tr, c(r.MSE_bai, H.f1));
+      H.cell(tr, H.f2(r.RMSE)); H.cell(tr, c(r.RMSE_bai, H.f2));
+      H.cell(tr, H.f1(r.MAPE)); H.cell(tr, c(r.MAPE_bai, (v) => H.int(v)));
+      if (isBase) tr.style.color = 'var(--color-fg-muted)';
+    });
+  });
+
+  dash.draw('deep-rows', (el) => H.tbody(el, 'deep_training', H.rows('deep_training'), (r) => r.key, (tr, r) => {
+    H.cell(tr, r.model); H.cell(tr, H.TN[r.exp]); H.cell(tr, H.int(r.epochs_run)); H.cell(tr, H.int(r.best_epoch)); H.cell(tr, H.f2(r.time_train_min));
+  }));
+
+  dash.draw('sens-rows', (el) => H.tbody(el, 'eval_sensitivity', H.rows('eval_sensitivity'), (r) => r.key, (tr, r) => {
+    H.cell(tr, H.TN[r.exp]); H.cell(tr, r.tap, 'pm-left'); H.cell(tr, r.model, 'pm-left'); H.cell(tr, H.int(r.n_gio));
+    H.cell(tr, H.f3(r.R2)); H.cell(tr, H.f2(r.MAE)); H.cell(tr, H.f1(r.MAPE));
+  }));
+</script>
+
+<script>
+  // Seed
+  const H = window.pmH;
+  dash.draw('seed-chart', (el) => {
+    if (!H.status(el, 'seeds') || !H.status(el, 'metrics')) return;
+    const seeds = H.rows('seeds').map((d) => ({ name: 'seed ' + d.seed, v: +d.RMSE }));
+    const models = H.rows('metrics').filter((r) => r.exp === 'tn1' && r.model !== H.BASE && r.model !== 'ARIMA').map((r) => ({ name: r.model, v: +r.RMSE }));
+    const W = el.clientWidth, Hh = 170, m = { t: 24, r: 16, b: 26, l: 96 };
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${Hh}`).attr('height', Hh);
+    const all = seeds.concat(models).map((d) => d.v);
+    const x = d3.scaleLinear([d3.min(all) - 0.05, d3.max(all) + 0.05], [m.l, W - m.r]);
+    const rowsY = { 'Mô hình (seed 42)': 55, 'CNN+Bi-LSTM (3 seed)': 120 };
+    const lo = d3.min(models, (d) => d.v), hi = d3.max(models, (d) => d.v);
+    svg.append('rect').attr('x', x(lo)).attr('width', x(hi) - x(lo)).attr('y', m.t).attr('height', Hh - m.t - m.b).attr('fill', 'var(--cds-chart-muted)').attr('opacity', 0.18);
+    svg.append('g').attr('transform', `translate(0,${Hh - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 100))).tickFormat(H.f2));
+    Object.entries(rowsY).forEach(([label, yy]) => {
+      svg.append('text').attr('class', 'pm-axis-label').attr('x', m.l - 8).attr('y', yy + 4).attr('text-anchor', 'end').text(label.split(' (')[0]);
+      svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yy).attr('y2', yy).style('stroke', 'var(--cds-chart-grid)');
+    });
+    const tip = H.tip(el);
+    const pts = models.map((d) => ({ ...d, yy: rowsY['Mô hình (seed 42)'], c: 1 })).concat(seeds.map((d) => ({ ...d, yy: rowsY['CNN+Bi-LSTM (3 seed)'], c: 0 })));
+    svg.append('g').selectAll('circle').data(pts).join('circle').attr('r', 6).attr('cx', (d) => x(d.v)).attr('cy', (d) => d.yy)
+      .style('fill', (d) => dash.colors[d.c]).style('stroke', 'var(--color-panel)').attr('stroke-width', 1.5)
+      .on('pointermove', (e, d) => tip.show(e, [d.name, `RMSE ${H.f3(d.v)}`])).on('pointerleave', () => tip.hide());
+    svg.append('g').selectAll('text').data(seeds).join('text').attr('class', 'pm-axis-label').attr('text-anchor', 'middle')
+      .attr('x', (d) => x(d.v)).attr('y', rowsY['CNN+Bi-LSTM (3 seed)'] + 20).text((d) => d.name.replace('seed ', ''));
+  });
+  dash.draw('seed-rows', (el) => H.tbody(el, 'seeds', H.rows('seeds'), (r) => String(r.seed), (tr, r) => {
+    H.cell(tr, String(r.seed)); H.cell(tr, H.int(r.epochs_run)); H.cell(tr, H.f3(r.R2)); H.cell(tr, H.f2(r.MAE)); H.cell(tr, H.f2(r.RMSE)); H.cell(tr, H.f1(r.MAPE));
+  }));
+</script>
+
+<script>
+  // Giờ ô nhiễm cao và MAPE theo tháng
+  const H = window.pmH;
+  const ALL = () => H.MODELS.concat([H.BASE]);
+  dash.draw('bias-chart', (el) => {
+    if (!H.status(el, 'high_pm')) return;
+    const rows = H.rows('high_pm').map((r) => ({ ...r, v: +r.sai_so_co_dau }));
+    const names = ALL().filter((n) => rows.some((r) => r.model === n));
+    const W = el.clientWidth, band = 30, m = { t: 6, r: 14, b: 24, l: 104 }, Hh = m.t + m.b + band * names.length;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${Hh}`).attr('height', Hh);
+    const x = d3.scaleLinear([d3.min(rows, (r) => r.v) * 1.12, 0], [m.l, W - m.r]);
+    const y = d3.scaleBand(names, [m.t, Hh - m.b]).padding(0.18);
+    const y2 = d3.scaleBand(['tn1', 'tn2'], [0, y.bandwidth()]).padding(0.08);
+    svg.append('g').attr('transform', `translate(0,${Hh - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickFormat(H.f1));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickSize(0)).call((g) => g.select('.domain').remove());
+    const tip = H.tip(el);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => x(r.v)).attr('width', (r) => x(0) - x(r.v)).attr('y', (r) => y(r.model) + y2(r.exp)).attr('height', y2.bandwidth()).attr('rx', 2)
+      .style('fill', (r) => (r.model === H.BASE ? 'var(--cds-chart-muted)' : dash.colors[r.exp === 'tn1' ? 0 : 1]))
+      .on('pointermove', (e, r) => tip.show(e, [`${r.model} — ${H.TN[r.exp]}`, `Sai số có dấu ${H.f2(r.v)} µg/m³`, `MAE ${H.f2(r.MAE)}, ${H.int(r.n_gio)} giờ`]))
+      .on('pointerleave', () => tip.hide());
+  });
+
+  dash.draw('mape-heat', (el) => {
+    if (!H.status(el, 'mape_month_2021')) return;
+    const rows = H.rows('mape_month_2021').map((r) => ({ ...r, thang: +r.thang, v: +r.MAPE }));
+    const names = ALL().filter((n) => rows.some((r) => r.model === n));
+    const W = el.clientWidth, m = { t: 4, r: 4, b: 24, l: 104 }, cw = (W - m.l - m.r) / 12, ch = 28, Hh = m.t + m.b + ch * names.length;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${Hh}`).attr('height', Hh);
+    const color = d3.scaleSequential([20, 60], d3.interpolateOrRd);
+    const tip = H.tip(el);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => m.l + (r.thang - 1) * cw + 1).attr('y', (r) => m.t + names.indexOf(r.model) * ch + 1).attr('width', cw - 2).attr('height', ch - 2).attr('rx', 3)
+      .attr('fill', (r) => color(r.v))
+      .on('pointermove', (e, r) => tip.show(e, [`${r.model} — tháng ${r.thang}/2021`, `MAPE ${H.f1(r.v)}%`, `MAE ${H.f2(r.MAE)} µg/m³`, `Thực đo TB ${H.f1(r.TB_thuc_do)} µg/m³`]))
+      .on('pointerleave', () => tip.hide());
+    if (cw >= 26) {
+      svg.append('g').selectAll('text').data(rows).join('text').attr('x', (r) => m.l + (r.thang - 0.5) * cw).attr('y', (r) => m.t + (names.indexOf(r.model) + 0.5) * ch + 4)
+        .attr('text-anchor', 'middle').attr('font-size', 10).attr('fill', (r) => (r.v > 48 ? '#fff' : '#222')).style('pointer-events', 'none').text((r) => Math.round(r.v));
+    }
+    svg.append('g').selectAll('text').data(names).join('text').attr('class', 'pm-axis-label').attr('x', m.l - 6).attr('y', (n, i) => m.t + (i + 0.5) * ch + 4).attr('text-anchor', 'end').text((n) => n.replace(' (mốc)', ''));
+    svg.append('g').selectAll('text').data(d3.range(1, 13)).join('text').attr('class', 'pm-axis-label').attr('x', (t) => m.l + (t - 0.5) * cw).attr('y', Hh - 8).attr('text-anchor', 'middle').text((t) => (cw < 22 && t % 2 === 0 ? '' : 'T' + t));
+  });
+
+  dash.draw('high-rows', (el) => {
+    const rows = H.rows('high_pm').slice().sort((a, b) => (a.exp < b.exp ? -1 : a.exp > b.exp ? 1 : ALL().indexOf(a.model) - ALL().indexOf(b.model)));
+    H.tbody(el, 'high_pm', rows, (r) => r.key, (tr, r) => {
+      H.cell(tr, r.model); H.cell(tr, H.TN[r.exp]); H.cell(tr, H.int(r.n_gio)); H.cell(tr, H.f2(r.MAE));
+      H.cell(tr, H.f2(r.sai_so_co_dau), 'pm-bad'); H.cell(tr, H.f1(r.ty_le_doan_thap));
+    });
+  });
+</script>
+
+<script>
+  // VN_AQI
+  const H = window.pmH;
+  const LEVELS = ['Tốt', 'Trung bình', 'Kém', 'Xấu'];
+  dash.draw('aqi-chart', (el) => {
+    if (!H.status(el, 'aqi_hourly')) return;
+    const rows = H.rows('aqi_hourly').map((r) => ({ ...r, v: +r.khop, p: H.num(r.khop_bai_bao), n: +r.so_gio_thuc_do }));
+    const W = el.clientWidth, band = 52, m = { t: 6, r: 40, b: 24, l: 84 }, Hh = m.t + m.b + band * LEVELS.length;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${Hh}`).attr('height', Hh);
+    const x = d3.scaleLinear([0, 100], [m.l, W - m.r]);
+    const y = d3.scaleBand(LEVELS, [m.t, Hh - m.b]).padding(0.18);
+    const y2 = d3.scaleBand(['tn1', 'tn2'], [0, y.bandwidth()]).padding(0.1);
+    svg.append('g').attr('class', 'pm-grid-line').attr('transform', `translate(0,${Hh - m.b})`).call(d3.axisBottom(x).ticks(5).tickSize(-(Hh - m.t - m.b)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${Hh - m.b})`).call(d3.axisBottom(x).ticks(5).tickFormat((t) => t + '%'));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickSize(0)).call((g) => g.select('.domain').remove());
+    const tip = H.tip(el);
+    const g = svg.append('g').selectAll('g').data(rows.filter((r) => LEVELS.includes(r.muc))).join('g');
+    g.append('rect').attr('x', x(0)).attr('y', (r) => y(r.muc) + y2(r.exp)).attr('height', y2.bandwidth()).attr('width', (r) => x(r.v) - x(0)).attr('rx', 2)
+      .style('fill', (r) => dash.colors[r.exp === 'tn1' ? 0 : 1]).style('opacity', (r) => (r.n < 50 ? 0.5 : 1))
+      .on('pointermove', (e, r) => tip.show(e, [`${r.muc} — ${H.TN[r.exp]}`, `Khớp ${H.f1(r.v)}% trên ${H.int(r.n)} giờ`, Number.isNaN(r.p) ? '' : `Bài báo ~${r.p}%`].filter(Boolean)))
+      .on('pointerleave', () => tip.hide());
+    g.append('text').attr('class', 'pm-axis-label').attr('x', (r) => x(r.v) + 4).attr('y', (r) => y(r.muc) + y2(r.exp) + y2.bandwidth() / 2 + 4).text((r) => H.f1(r.v));
+    g.filter((r) => !Number.isNaN(r.p)).append('line').attr('x1', (r) => x(r.p)).attr('x2', (r) => x(r.p))
+      .attr('y1', (r) => y(r.muc) + y2(r.exp)).attr('y2', (r) => y(r.muc) + y2(r.exp) + y2.bandwidth())
+      .style('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 2).attr('stroke-dasharray', '3 2');
+  });
+
+  dash.draw('aqi-rows', (el) => H.tbody(el, 'aqi_hourly', H.rows('aqi_hourly'), (r) => r.key, (tr, r) => {
+    H.cell(tr, H.TN[r.exp]); H.cell(tr, r.muc, 'pm-left'); H.cell(tr, H.int(r.so_gio_thuc_do), +r.so_gio_thuc_do < 50 ? 'pm-warn' : '');
+    H.cell(tr, H.f1(r.khop)); H.cell(tr, H.f1(r.thap_hon)); H.cell(tr, H.f1(r.cao_hon));
+    H.cell(tr, r.khop_bai_bao === '' || r.khop_bai_bao === null ? '' : '~' + r.khop_bai_bao);
+  }));
+  dash.draw('aqi-daily-rows', (el) => H.tbody(el, 'aqi_daily', H.rows('aqi_daily'), (r) => r.key, (tr, r) => {
+    H.cell(tr, H.TN[r.exp]); H.cell(tr, r.muc, 'pm-left'); H.cell(tr, H.int(r.so_ngay), +r.so_ngay < 10 ? 'pm-warn' : ''); H.cell(tr, H.int(r.so_ngay_khop)); H.cell(tr, H.f1(r.khop));
+  }));
+  dash.draw('kem-rows', (el) => H.tbody(el, 'kem_2022', H.rows('kem_2022'), (r) => String(r.thang), (tr, r) => {
+    H.cell(tr, String(r.thang)); H.cell(tr, H.f1(r.kem_thuc_do)); H.cell(tr, H.f1(r.kem_du_bao));
+  }));
+</script>
+
+<script>
+  // Quyết định
+  const H = window.pmH;
+  dash.draw('decision-rows', (el) => H.tbody(el, 'decisions', H.rows('decisions'), (r) => String(r.stt), (tr, r) => {
+    H.cell(tr, String(r.stt)); H.cell(tr, r.giai_doan, 'pm-left'); H.cell(tr, r.quyet_dinh, 'pm-wrap'); H.cell(tr, r.ly_do, 'pm-wrap');
+  }));
+</script>

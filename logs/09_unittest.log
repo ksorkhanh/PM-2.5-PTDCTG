@@ -1,0 +1,13 @@
+test_breakpoints (test_aqi.TestVnAqi.test_breakpoints) ... ok
+test_daily_window (test_aqi.TestVnAqi.test_daily_window) ... ok
+test_interpolation_hand (test_aqi.TestVnAqi.test_interpolation_hand) ... ok
+test_levels (test_aqi.TestVnAqi.test_levels) ... ok
+test_nowcast_example_qd1459 (test_aqi.TestVnAqi.test_nowcast_example_qd1459) ... ok
+test_nowcast_low_weight (test_aqi.TestVnAqi.test_nowcast_low_weight) ... ok
+test_nowcast_missing (test_aqi.TestVnAqi.test_nowcast_missing) ... ok
+test_nowcast_series_alignment (test_aqi.TestVnAqi.test_nowcast_series_alignment) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.034s
+
+OK

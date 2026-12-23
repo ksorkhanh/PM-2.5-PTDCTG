@@ -1,0 +1,13 @@
+exp,tap_danh_gia,model,n_gio,R2,MAE,MSE,RMSE,MAPE
+tn1,a_bo_ngay_xau,LR,8328,0.705,5.558,64.202,8.013,35.835
+tn1,a_bo_ngay_xau,Giờ trước (mốc),8328,0.656,5.885,74.88,8.653,35.824
+tn1,b_moi_gio_co_so_do,LR,8299,0.703,5.574,64.532,8.033,36.073
+tn1,b_moi_gio_co_so_do,Giờ trước (mốc),8299,0.654,5.908,75.316,8.678,36.202
+tn1,c_moi_gio_ca_noi_suy,LR,8760,0.715,5.385,61.558,7.846,35.301
+tn1,c_moi_gio_ca_noi_suy,Giờ trước (mốc),8760,0.668,5.64,71.622,8.463,34.548
+tn2,a_bo_ngay_xau,LR,7128,0.618,6.034,78.44,8.857,34.622
+tn2,a_bo_ngay_xau,Giờ trước (mốc),7128,0.541,6.51,94.189,9.705,36.54
+tn2,b_moi_gio_co_so_do,LR,7153,0.611,6.059,80.049,8.947,34.704
+tn2,b_moi_gio_co_so_do,Giờ trước (mốc),7153,0.535,6.536,95.729,9.784,36.625
+tn2,c_moi_gio_ca_noi_suy,LR,8760,0.687,5.157,66.764,8.171,29.03
+tn2,c_moi_gio_ca_noi_suy,Giờ trước (mốc),8760,0.632,5.39,78.482,8.859,30.09

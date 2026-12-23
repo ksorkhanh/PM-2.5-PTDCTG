@@ -1,0 +1,125 @@
+
+=== Bảng 3 – TN1: tính được (bài báo) ===
+                           R2          MAE          MSE         RMSE         MAPE
+model                                                                            
+ARIMA            0.702 (0.64)  5.56 (6.00)  64.8 (77.7)  8.05 (8.82)  34.7% (41%)
+LR               0.705 (0.70)  5.56 (5.65)  64.2 (66.4)  8.01 (8.15)  35.8% (40%)
+RF               0.700 (0.69)  5.56 (5.64)  65.2 (66.7)  8.07 (8.17)  36.2% (40%)
+LSTM             0.707 (0.70)  5.45 (5.51)  63.8 (65.8)  7.99 (8.11)  33.4% (37%)
+Bi-LSTM          0.707 (0.70)  5.52 (5.51)  63.8 (65.6)  7.99 (8.09)  35.9% (37%)
+CNN+Bi-LSTM      0.709 (0.70)  5.49 (5.52)  63.3 (65.4)  7.96 (8.08)  35.8% (37%)
+Giờ trước (mốc)         0.656         5.89         74.9         8.65        35.8%
+Thứ hạng theo RMSE (tính được): CNN+Bi-LSTM < Bi-LSTM < LSTM < LR < ARIMA < RF
+Thứ hạng theo RMSE (bài báo)  : CNN+Bi-LSTM < Bi-LSTM < LSTM < LR < RF < ARIMA
+Thứ hạng theo MAE  (tính được): LSTM < CNN+Bi-LSTM < Bi-LSTM < ARIMA < LR < RF
+Thứ hạng theo MAE  (bài báo)  : LSTM < Bi-LSTM < CNN+Bi-LSTM < RF < LR < ARIMA
+So với mốc giờ trước (R² 0.656, MAE 5.89, RMSE 8.65):
+  ARIMA        ΔR² +0.047 | MAE giảm 5.6% | RMSE giảm 7.0%
+  LR           ΔR² +0.049 | MAE giảm 5.6% | RMSE giảm 7.4%
+  RF           ΔR² +0.045 | MAE giảm 5.6% | RMSE giảm 6.7%
+  LSTM         ΔR² +0.051 | MAE giảm 7.5% | RMSE giảm 7.7%
+  Bi-LSTM      ΔR² +0.051 | MAE giảm 6.3% | RMSE giảm 7.7%
+  CNN+Bi-LSTM  ΔR² +0.053 | MAE giảm 6.7% | RMSE giảm 8.0%
+Các chỉ số lệch bài > 10%: 3
+  ARIMA MSE: 64.755 so với 77.7 (-16.7%)
+  ARIMA MAPE: 34.676 so với 41.0 (-15.4%)
+  LR MAPE: 35.835 so với 40.0 (-10.4%)
+
+=== Bảng 3 – TN2: tính được (bài báo) ===
+                           R2          MAE          MSE         RMSE         MAPE
+model                                                                            
+ARIMA            0.610 (0.58)  6.08 (5.55)  80.0 (73.1)  8.94 (8.55)  34.8% (30%)
+LR               0.618 (0.61)  6.03 (5.47)  78.4 (68.8)  8.86 (8.29)  34.6% (30%)
+RF               0.615 (0.62)  5.99 (5.44)  79.0 (67.2)  8.89 (8.20)  34.5% (30%)
+LSTM             0.612 (0.62)  5.98 (5.36)  79.6 (68.4)  8.92 (8.27)  32.7% (29%)
+Bi-LSTM          0.615 (0.62)  5.95 (5.38)  79.0 (68.6)  8.89 (8.28)  32.8% (29%)
+CNN+Bi-LSTM      0.615 (0.62)  5.98 (5.37)  79.0 (67.5)  8.89 (8.21)  32.9% (29%)
+Giờ trước (mốc)         0.541         6.51         94.2         9.71        36.5%
+Thứ hạng theo RMSE (tính được): LR < Bi-LSTM < RF < CNN+Bi-LSTM < LSTM < ARIMA
+Thứ hạng theo RMSE (bài báo)  : RF < CNN+Bi-LSTM < LSTM < Bi-LSTM < LR < ARIMA
+Thứ hạng theo MAE  (tính được): Bi-LSTM < LSTM < CNN+Bi-LSTM < RF < LR < ARIMA
+Thứ hạng theo MAE  (bài báo)  : LSTM < CNN+Bi-LSTM < Bi-LSTM < RF < LR < ARIMA
+So với mốc giờ trước (R² 0.541, MAE 6.51, RMSE 9.71):
+  ARIMA        ΔR² +0.069 | MAE giảm 6.7% | RMSE giảm 7.9%
+  LR           ΔR² +0.077 | MAE giảm 7.3% | RMSE giảm 8.7%
+  RF           ΔR² +0.074 | MAE giảm 7.9% | RMSE giảm 8.4%
+  LSTM         ΔR² +0.071 | MAE giảm 8.2% | RMSE giảm 8.1%
+  Bi-LSTM      ΔR² +0.074 | MAE giảm 8.6% | RMSE giảm 8.4%
+  CNN+Bi-LSTM  ΔR² +0.074 | MAE giảm 8.1% | RMSE giảm 8.4%
+Các chỉ số lệch bài > 10%: 16
+  ARIMA MAPE: 34.753 so với 30.0 (+15.8%)
+  LR MAE: 6.034 so với 5.47 (+10.3%)
+  LR MSE: 78.440 so với 68.8 (+14.0%)
+  LR MAPE: 34.622 so với 30.0 (+15.4%)
+  RF MAE: 5.995 so với 5.44 (+10.2%)
+  RF MSE: 78.980 so với 67.2 (+17.5%)
+  RF MAPE: 34.534 so với 30.0 (+15.1%)
+  LSTM MAE: 5.979 so với 5.36 (+11.6%)
+  LSTM MSE: 79.613 so với 68.4 (+16.4%)
+  LSTM MAPE: 32.682 so với 29.0 (+12.7%)
+  Bi-LSTM MAE: 5.953 so với 5.38 (+10.7%)
+  Bi-LSTM MSE: 78.974 so với 68.6 (+15.1%)
+  Bi-LSTM MAPE: 32.795 so với 29.0 (+13.1%)
+  CNN+Bi-LSTM MAE: 5.984 so với 5.37 (+11.4%)
+  CNN+Bi-LSTM MSE: 79.012 so với 67.5 (+17.1%)
+  CNN+Bi-LSTM MAPE: 32.874 so với 29.0 (+13.4%)
+
+=== Sai số ở giờ có thực đo > 50 µg/m³ (sai số có dấu = mean(ŷ − y)) ===
+          model exp  n_gio   MAE  sai_so_co_dau  ty_le_doan_thap_%
+          ARIMA tn1    400 15.78         -13.16               84.2
+             LR tn1    400 15.94         -13.45               84.2
+             RF tn1    400 15.33         -12.95               84.2
+           LSTM tn1    400 15.97         -13.29               85.8
+        Bi-LSTM tn1    400 16.48         -14.51               88.8
+    CNN+Bi-LSTM tn1    400 15.53         -13.55               85.0
+Giờ trước (mốc) tn1    400 14.02          -7.50               68.0
+          ARIMA tn2    367 17.17         -14.12               81.7
+             LR tn2    367 17.10         -14.16               80.7
+             RF tn2    367 16.35         -12.93               80.1
+           LSTM tn2    367 17.87         -14.82               82.6
+        Bi-LSTM tn2    367 18.20         -15.68               84.2
+    CNN+Bi-LSTM tn2    367 16.62         -12.41               76.3
+Giờ trước (mốc) tn2    367 15.94          -7.88               64.9
+
+=== MAPE (%) theo tháng, năm 2021 (TN1) ===
+thang              1     2     3     4     5     6     7     8     9     10    11    12
+model                                                                                  
+ARIMA            23.4  23.8  24.2  28.1  39.6  38.5  40.0  43.7  48.9  41.5  38.2  28.4
+LR               22.5  22.8  23.7  28.0  41.4  39.0  43.6  47.1  54.8  42.5  37.9  28.4
+RF               22.2  21.8  23.3  27.7  40.8  39.3  45.1  49.1  58.4  41.4  38.4  28.1
+LSTM             21.2  21.3  22.9  27.1  38.2  36.7  39.5  42.8  49.2  39.8  36.6  27.4
+Bi-LSTM          21.5  22.0  23.5  27.7  41.0  38.9  45.0  48.5  56.8  42.3  37.1  27.5
+CNN+Bi-LSTM      21.3  21.3  23.0  27.0  40.2  38.1  45.7  48.9  57.7  42.9  37.5  27.4
+Giờ trước (mốc)  22.6  23.1  25.1  31.4  40.5  41.7  40.6  44.9  51.7  40.5  39.6  29.5
+MAE theo tháng:
+thang              1     2     3     4     5     6     7     8     9     10    11    12
+model                                                                                  
+ARIMA            8.03  5.75  4.61  5.09  5.21  4.81  4.03  4.37  3.91  5.92  7.68  7.83
+LR               7.91  5.52  4.49  5.07  5.29  4.77  4.16  4.49  4.07  5.92  7.67  7.89
+RF               7.99  5.40  4.43  5.04  5.22  4.75  4.18  4.56  4.19  5.79  7.74  7.92
+LSTM             7.69  5.37  4.47  5.04  5.12  4.67  3.96  4.32  3.86  5.82  7.67  7.90
+Bi-LSTM          7.76  5.45  4.45  5.02  5.21  4.73  4.18  4.50  4.09  5.90  7.60  7.83
+CNN+Bi-LSTM      7.69  5.34  4.42  4.97  5.13  4.64  4.18  4.50  4.10  5.94  7.70  7.88
+Giờ trước (mốc)  7.93  5.85  4.88  5.76  5.47  5.22  4.29  4.66  4.33  6.03  8.36  8.36
+Thực đo TB và số giờ theo tháng: thang           1       2       3       4       5       6       7       8       9       10      11      12
+TB_thuc_do   38.05   29.16   22.08   22.46   18.44   17.43   12.81   13.61   11.54   20.78   27.13   32.65
+n_gio       744.00  672.00  744.00  720.00  744.00  720.00  744.00  744.00  720.00  456.00  624.00  696.00
+CNN+Bi-LSTM TN1: MAPE tháng 7–9 = 50.7%, các tháng khác = 30.4%; tháng 7–9 chiếm 26.5% số giờ và 37.6% tổng sai số tương đối
+
+=== Độ nhạy theo tập giờ đánh giá (LR và mốc giờ trước) ===
+exp         tap_danh_gia           model  n_gio    R2   MAE    MSE  RMSE   MAPE
+tn1        a_bo_ngay_xau              LR   8328 0.705 5.558 64.202 8.013 35.835
+tn1        a_bo_ngay_xau Giờ trước (mốc)   8328 0.656 5.885 74.880 8.653 35.824
+tn1   b_moi_gio_co_so_do              LR   8299 0.703 5.574 64.532 8.033 36.073
+tn1   b_moi_gio_co_so_do Giờ trước (mốc)   8299 0.654 5.908 75.316 8.678 36.202
+tn1 c_moi_gio_ca_noi_suy              LR   8760 0.715 5.385 61.558 7.846 35.301
+tn1 c_moi_gio_ca_noi_suy Giờ trước (mốc)   8760 0.668 5.640 71.622 8.463 34.548
+tn2        a_bo_ngay_xau              LR   7128 0.618 6.034 78.440 8.857 34.622
+tn2        a_bo_ngay_xau Giờ trước (mốc)   7128 0.541 6.510 94.189 9.705 36.540
+tn2   b_moi_gio_co_so_do              LR   7153 0.611 6.059 80.049 8.947 34.704
+tn2   b_moi_gio_co_so_do Giờ trước (mốc)   7153 0.535 6.536 95.729 9.784 36.625
+tn2 c_moi_gio_ca_noi_suy              LR   8760 0.687 5.157 66.764 8.171 29.030
+tn2 c_moi_gio_ca_noi_suy Giờ trước (mốc)   8760 0.632 5.390 78.482 8.859 30.090
+Bài báo LR: TN1 0,70 / 5,65 / 66,4 / 8,15 / 40% | TN2 0,61 / 5,47 / 68,8 / 8,29 / 30%
+
+Đã lưu Hình 8, Hình 9.
